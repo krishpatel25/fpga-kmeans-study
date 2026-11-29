@@ -1,0 +1,17 @@
+resource,knob,matched_pairs,median_change_pp,min_change_pp,max_change_pp
+BRAM,Point lanes,45,3.7,0.23,25.93
+BRAM,Centroid lanes,45,0.0,-3.7,3.7
+BRAM,Dimension lanes,47,0.0,-14.81,11.11
+BRAM,Buffer capacity (points),65,0.0,0.0,1.62
+DSP,Point lanes,45,4.44,0.28,35.56
+DSP,Centroid lanes,45,2.22,0.0,17.78
+DSP,Dimension lanes,47,4.44,0.28,66.67
+DSP,Buffer capacity (points),65,0.0,0.0,0.0
+FF,Point lanes,45,3.05,-18.14,18.91
+FF,Centroid lanes,45,0.36,-5.01,7.66
+FF,Dimension lanes,47,9.88,-4.79,21.16
+FF,Buffer capacity (points),65,0.01,0.01,0.02
+LUT,Point lanes,45,13.41,-9.11,42.68
+LUT,Centroid lanes,45,2.97,-6.27,15.9
+LUT,Dimension lanes,47,11.22,-0.57,28.03
+LUT,Buffer capacity (points),65,0.02,0.01,0.09

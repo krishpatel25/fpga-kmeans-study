@@ -1,0 +1,6 @@
+Configuration: p1_c4_d16_b1024_f100
+Kernel: lloyds_algorithm_top (frozen clock_buffer_grid)
+Verified kernel ap_clk (hardware handoff): 100 MHz (clock ID 3, clk_wiz_0_clk_out4)
+Routed WNS: 2.438 ns; WHS: 0.009 ns
+Pendigits N=8192 K=8 D=16 iterations=1000
+1 warm-up + 10 timed hardware runs

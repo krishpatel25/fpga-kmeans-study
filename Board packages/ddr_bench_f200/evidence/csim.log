@@ -1,0 +1,8 @@
+mode 0 iterations 1: ok (got 000000003d6ccf5c expected 000000003d6ccf5c)
+mode 1 iterations 1: ok (got 000000003d6ccf5c expected 000000003d6ccf5c)
+mode 2 iterations 1: ok (got 000000003d6ccf5c expected 000000003d6ccf5c)
+mode 0 iterations 3: ok (got 00000001adf9ab88 expected 00000001adf9ab88)
+mode 1 iterations 3: ok (got 00000001adf9ab88 expected 00000001adf9ab88)
+mode 2 iterations 3: ok (got 00000001adf9ab88 expected 00000001adf9ab88)
+CSIM PASSED: 0 failures
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 0

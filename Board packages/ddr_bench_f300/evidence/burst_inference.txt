@@ -1,0 +1,59 @@
+	 'produce<ap_uint<256> volatile*>'
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'load_batch_ap_uint_256_volatile_Pipeline_load_batch' pipeline 'load_batch' pipeline type 'loop pipeline'
+INFO: [HLS 200-10] -- Generating RTL for module 'batched_iteration_ap_uint_256_volatile_s' 
+INFO: [HLS 200-10] -- Generating RTL for module 'load_batch_ap_uint_256_volatile_Pipeline_load_batch' 
+INFO: [HLS 200-10] -- Generating RTL for module 'load_batch_ap_uint_256_volatile_s' 
+INFO: [HLS 200-10] -- Generating RTL for module 'produce_ap_uint_256_volatile_s' 
+INFO: [HLS 200-1603] Design has inferred MAXI bursts and missed bursts, see Vitis HLS GUI synthesis summary report for detailed information.
+INFO: [HLS 200-42] -- Implementing module 'batched_iteration_ap_uint_256_volatile_s' 
+INFO: [HLS 200-42] -- Implementing module 'load_batch_ap_uint_256_volatile_Pipeline_load_batch' 
+INFO: [HLS 200-42] -- Implementing module 'load_batch_ap_uint_256_volatile_s' 
+INFO: [HLS 200-42] -- Implementing module 'produce_ap_uint_256_volatile_s' 
+INFO: [HLS 200-741] Implementing PIPO ddr_read_bench_batched_iteration_ap_uint_256_volatile_s_ch_RAM_AUTO_1R1W using a single memory for all blocks
+INFO: [HLS 214-115] Multiple burst reads of variable length and bit width 256 in loop 'flat_read'(/scratch/643_vitis_krishp2/project/experiments/ddr_read_bench/src/ddr_read_bench.cpp:105:16) has been inferred on bundle 'gmem0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (/scratch/643_vitis_krishp2/project/experiments/ddr_read_bench/src/ddr_read_bench.cpp:105:16)
+INFO: [HLS 214-115] Multiple burst reads of variable length and bit width 256 in loop 'load_batch'(/scratch/643_vitis_krishp2/project/experiments/ddr_read_bench/src/ddr_read_bench.cpp:53:14) has been inferred on bundle 'gmem0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (/scratch/643_vitis_krishp2/project/experiments/ddr_read_bench/src/ddr_read_bench.cpp:53:14)
+INFO: [RTGEN 206-100] Finished creating RTL model for 'batched_iteration_ap_uint_256_volatile_s'.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'load_batch_ap_uint_256_volatile_Pipeline_load_batch'.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'load_batch_ap_uint_256_volatile_s'.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'produce_ap_uint_256_volatile_s'.
+INFO: [RTMG 210-278] Implementing memory 'ddr_read_bench_batched_iteration_ap_uint_256_volatile_s_ch_RAM_AUTO_1R1W_memcore' using auto RAMs.
+INFO: [XFORM 203-712] Applying dataflow to function 'batched_iteration<ap_uint<256> volatile*>' (/scratch/643_vitis_krishp2/project/experiments/ddr_read_bench/src/ddr_read_bench.cpp:92:1), detected/extracted 2 process function(s): 
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_const_s/m_axi_gmem0_AWBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_volatile_s/m_axi_gmem0_AWADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_volatile_s/m_axi_gmem0_AWBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_volatile_s/m_axi_gmem0_AWCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_volatile_s/m_axi_gmem0_AWID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_volatile_s/m_axi_gmem0_AWLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_volatile_s/m_axi_gmem0_AWLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_volatile_s/m_axi_gmem0_AWPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_volatile_s/m_axi_gmem0_AWQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_volatile_s/m_axi_gmem0_AWREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_volatile_s/m_axi_gmem0_AWSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_volatile_s/m_axi_gmem0_AWUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_volatile_s/m_axi_gmem0_AWVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_volatile_s/m_axi_gmem0_BREADY' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_volatile_s/m_axi_gmem0_WDATA' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_volatile_s/m_axi_gmem0_WID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_volatile_s/m_axi_gmem0_WLAST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_volatile_s/m_axi_gmem0_WSTRB' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_volatile_s/m_axi_gmem0_WUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'batched_iteration_ap_uint_256_volatile_s/m_axi_gmem0_WVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'flat_iteration_Pipeline_flat_read/m_axi_gmem0_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'load_batch_ap_uint_256_const_Pipeline_load_batch/m_axi_gmem0_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'load_batch_ap_uint_256_volatile_Pipeline_load_batch/dest_write' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'load_batch_ap_uint_256_volatile_Pipeline_load_batch/m_axi_gmem0_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'load_batch_ap_uint_256_volatile_Pipeline_load_batch/m_axi_gmem0_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'load_batch_ap_uint_256_volatile_Pipeline_load_batch/m_axi_gmem0_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'load_batch_ap_uint_256_volatile_Pipeline_load_batch/m_axi_gmem0_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'load_batch_ap_uint_256_volatile_Pipeline_load_batch/m_axi_gmem0_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'load_batch_ap_uint_256_volatile_Pipeline_load_batch/m_axi_gmem0_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'load_batch_ap_uint_256_volatile_Pipeline_load_batch/m_axi_gmem0_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'load_batch_ap_uint_256_volatile_Pipeline_load_batch/m_axi_gmem0_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'load_batch_ap_uint_256_volatile_Pipeline_load_batch/m_axi_gmem0_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'load_batch_ap_uint_256_volatile_Pipeline_load_batch/m_axi_gmem0_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'load_batch_ap_uint_256_volatile_Pipeline_load_batch/m_axi_gmem0_ARUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'load_batch_ap_uint_256_volatile_Pipeline_load_batch/m_axi_gmem0_ARVALID' to 0.
+WARNING: [SYN 201-103] Legalizing function name 'batched_iteration<ap_uint<256> volatile*>' to 'batched_iteration_ap_uint_256_volatile_s'.
+WARNING: [SYN 201-103] Legalizing function name 'load_batch<ap_uint<256> volatile*>' to 'load_batch_ap_uint_256_volatile_s'.
+WARNING: [SYN 201-103] Legalizing function name 'load_batch<ap_uint<256> volatile*>_Pipeline_load_batch' to 'load_batch_ap_uint_256_volatile_Pipeline_load_batch'.
+WARNING: [SYN 201-103] Legalizing function name 'produce<ap_uint<256> volatile*>' to 'produce_ap_uint_256_volatile_s'.

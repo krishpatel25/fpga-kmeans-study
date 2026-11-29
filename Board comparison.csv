@@ -1,0 +1,9 @@
+Configuration,Linked MHz,HLS ms,FPGA median kernel ms,FPGA median transfer plus kernel plus readback ms,FPGA vs HLS percent,Status
+p1_c1_d1_b1024_f300,300,4425.0840966666665,4329.528065,4332.351055,-2.16,Measured
+p1_c8_d16_b1024_f200,200,45.67586,110.85147,113.347375,142.69,Measured
+p2_c8_d16_b1024_f300,300,42.78724,115.673335,118.131065,170.35,Measured
+p2_c1_d1_b1024_f300,300,2254.204096666667,,,,Awaiting board logs
+p1_c1_d16_b1024_f300,300,220.14724333333334,,,,Awaiting board logs
+p1_c2_d16_b1024_f150,150,221.50781333333333,,,,Awaiting board logs
+p1_c4_d16_b1024_f100,100,168.41172,,,,Awaiting board logs
+p1_c8_d8_b1024_f300,300,711.4005766666667,,,,Awaiting board logs
