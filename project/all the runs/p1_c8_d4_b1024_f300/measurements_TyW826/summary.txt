@@ -1,0 +1,2 @@
+Kernel (ms), n=10: best 752.260924, median 752.268949, max 752.418006
+Transfers + kernel + readback (ms), n=10: best 754.602331, median 754.727540, max 754.951470

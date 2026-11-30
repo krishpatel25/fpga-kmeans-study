@@ -1,0 +1,115 @@
+BOOT.BIN: OK
+a.xclbin: OK
+kmeans_host: OK
+data/initial_centers.csv: OK
+data/points.csv: OK
+run_board.sh: OK
+configuration.txt: OK
+Configuration: p1_c8_d8_b1024_f300
+Kernel: lloyds_algorithm_top (frozen clock_buffer_grid)
+Verified kernel ap_clk (hardware handoff): 300 MHz (clock ID 1, clk_wiz_0_clk_out2)
+Routed WNS: 0.048 ns; WHS: 0.010 ns
+Pendigits N=8192 K=8 D=16 iterations=1000
+1 warm-up + 10 timed hardware runs
+Warm-up (excluded)
+Configuration: p1_c8_d8_b1024_f300; kernel: lloyds_algorithm_top; linked fixed clock: 300 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Expected point reads: 262144 bytes per iteration, 262144000 bytes over 1000 iterations (not measured bandwidth)
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 616035.057 us; transfers + kernel + readback: 624865.504 us
+TEST PASSED: 0 mismatches
+Timed run 1 of 10
+Configuration: p1_c8_d8_b1024_f300; kernel: lloyds_algorithm_top; linked fixed clock: 300 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Expected point reads: 262144 bytes per iteration, 262144000 bytes over 1000 iterations (not measured bandwidth)
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 615877.506 us; transfers + kernel + readback: 618375.875 us
+TEST PASSED: 0 mismatches
+Timed run 2 of 10
+Configuration: p1_c8_d8_b1024_f300; kernel: lloyds_algorithm_top; linked fixed clock: 300 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Expected point reads: 262144 bytes per iteration, 262144000 bytes over 1000 iterations (not measured bandwidth)
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 614243.304 us; transfers + kernel + readback: 616735.196 us
+TEST PASSED: 0 mismatches
+Timed run 3 of 10
+Configuration: p1_c8_d8_b1024_f300; kernel: lloyds_algorithm_top; linked fixed clock: 300 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Expected point reads: 262144 bytes per iteration, 262144000 bytes over 1000 iterations (not measured bandwidth)
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 614532.706 us; transfers + kernel + readback: 617057.754 us
+TEST PASSED: 0 mismatches
+Timed run 4 of 10
+Configuration: p1_c8_d8_b1024_f300; kernel: lloyds_algorithm_top; linked fixed clock: 300 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Expected point reads: 262144 bytes per iteration, 262144000 bytes over 1000 iterations (not measured bandwidth)
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 614755.593 us; transfers + kernel + readback: 617235.369 us
+TEST PASSED: 0 mismatches
+Timed run 5 of 10
+Configuration: p1_c8_d8_b1024_f300; kernel: lloyds_algorithm_top; linked fixed clock: 300 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Expected point reads: 262144 bytes per iteration, 262144000 bytes over 1000 iterations (not measured bandwidth)
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 614905.101 us; transfers + kernel + readback: 617341.544 us
+TEST PASSED: 0 mismatches
+Timed run 6 of 10
+Configuration: p1_c8_d8_b1024_f300; kernel: lloyds_algorithm_top; linked fixed clock: 300 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Expected point reads: 262144 bytes per iteration, 262144000 bytes over 1000 iterations (not measured bandwidth)
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 615025.428 us; transfers + kernel + readback: 617523.908 us
+TEST PASSED: 0 mismatches
+Timed run 7 of 10
+Configuration: p1_c8_d8_b1024_f300; kernel: lloyds_algorithm_top; linked fixed clock: 300 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Expected point reads: 262144 bytes per iteration, 262144000 bytes over 1000 iterations (not measured bandwidth)
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 615121.578 us; transfers + kernel + readback: 617466.732 us
+TEST PASSED: 0 mismatches
+Timed run 8 of 10
+Configuration: p1_c8_d8_b1024_f300; kernel: lloyds_algorithm_top; linked fixed clock: 300 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Expected point reads: 262144 bytes per iteration, 262144000 bytes over 1000 iterations (not measured bandwidth)
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 615196.294 us; transfers + kernel + readback: 617723.900 us
+TEST PASSED: 0 mismatches
+Timed run 9 of 10
+Configuration: p1_c8_d8_b1024_f300; kernel: lloyds_algorithm_top; linked fixed clock: 300 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Expected point reads: 262144 bytes per iteration, 262144000 bytes over 1000 iterations (not measured bandwidth)
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 615289.313 us; transfers + kernel + readback: 617882.319 us
+TEST PASSED: 0 mismatches
+Timed run 10 of 10
+Configuration: p1_c8_d8_b1024_f300; kernel: lloyds_algorithm_top; linked fixed clock: 300 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Expected point reads: 262144 bytes per iteration, 262144000 bytes over 1000 iterations (not measured bandwidth)
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 615384.355 us; transfers + kernel + readback: 617983.935 us
+TEST PASSED: 0 mismatches
+Kernel (ms), n=10: best 614.243304, median 615.073503, max 615.877506
+Transfers + kernel + readback (ms), n=10: best 616.735196, median 617.495320, max 618.375875
+Saved results in ./measurements_DprS8Y

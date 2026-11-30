@@ -1,0 +1,30 @@
+{
+  "url": "https://www.timeseriesclassification.com/aeon-toolkit/PenDigits.zip",
+  "archive_sha256": "4a9a706463eb98b8773fb6c2bb24038f2855ce1f0c55d1d0109e9f0bd0052842",
+  "N": 8192,
+  "K": 8,
+  "D": 16,
+  "seed": 643,
+  "layout": "x1,y1,...,x8,y8",
+  "raw_scale": 8,
+  "normalization": "original / 8, encoded with 6 fractional bits (raw = original * 8)",
+  "initial_center_rows": [
+    7455,
+    5085,
+    1628,
+    6250,
+    4478,
+    3697,
+    3171,
+    5631
+  ],
+  "selection": "uniform without replacement from merged train/test; hardware benchmark, not classification evaluation",
+  "max_coordinate": 800,
+  "max_coordinate_sum": 6553600,
+  "max_total_distortion": 1310720000,
+  "sha256": {
+    "points.csv": "acba4669f508b8e5af08e4a942d388604d18418878dac711b568e5e1e4791fd3",
+    "initial_centers.csv": "2b53537626d1a7ccb73a0ce59aa1409cd943a822107c181c14dbbe23ea137950",
+    "sample_manifest.csv": "a4cca24a4c6d7ce63488e391fcca8bd8048636eedc8bb958e3d89e9e11e6e489"
+  }
+}

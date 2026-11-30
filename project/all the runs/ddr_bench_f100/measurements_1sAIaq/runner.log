@@ -1,0 +1,53 @@
+a.xclbin: OK
+bench_host: OK
+BOOT.BIN: OK
+run_board.sh: OK
+configuration.txt: OK
+Execution mode: hardware
+DDR read benchmark: N=8192 points x 32 B x 1000 iterations = 262144000 bytes per run
+mode,run,kernel_us,GBps
+CHECKSUM MISMATCH mode 0 run 0: got 0000000000000000 expected 6ccf557fc2932cf8
+0,warmup,126159.552,2.0779
+0,1,125989.946,2.0807
+0,2,125936.823,2.0816
+0,3,126364.729,2.0745
+0,4,125964.745,2.0811
+0,5,125915.239,2.0819
+0,6,125902.440,2.0821
+0,7,125891.721,2.0823
+0,8,125922.948,2.0818
+0,9,125923.018,2.0818
+0,10,125904.990,2.0821
+SUMMARY mode 0: n=10 median 125.923 ms (2.0818 GB/s), best 125.892 ms, max 126.365 ms
+1,warmup,125894.540,2.0823
+1,1,125876.683,2.0825
+1,2,125911.502,2.0820
+1,3,125884.971,2.0824
+1,4,125878.161,2.0825
+1,5,126043.769,2.0798
+1,6,125905.219,2.0821
+1,7,125886.751,2.0824
+1,8,125908.370,2.0820
+1,9,125906.199,2.0821
+1,10,125912.874,2.0819
+SUMMARY mode 1: n=10 median 125.906 ms (2.0821 GB/s), best 125.877 ms, max 126.044 ms
+2,warmup,110370.331,2.3751
+2,1,110372.711,2.3751
+2,2,110370.981,2.3751
+2,3,110514.371,2.3720
+2,4,110371.721,2.3751
+2,5,110393.320,2.3746
+2,6,110374.951,2.3750
+2,7,110413.338,2.3742
+2,8,112830.975,2.3233
+2,9,110543.930,2.3714
+2,10,110403.869,2.3744
+SUMMARY mode 2: n=10 median 110.399 ms (2.3745 GB/s), best 110.371 ms, max 112.831 ms
+Warm-up checksum mismatches (untimed, excluded): 1
+TEST PASSED: 0 checksum mismatches
+SUMMARY mode 0: n=10 median 125.923 ms (2.0818 GB/s), best 125.892 ms, max 126.365 ms
+SUMMARY mode 1: n=10 median 125.906 ms (2.0821 GB/s), best 125.877 ms, max 126.044 ms
+SUMMARY mode 2: n=10 median 110.399 ms (2.3745 GB/s), best 110.371 ms, max 112.831 ms
+Warm-up checksum mismatches (untimed, excluded): 1
+TEST PASSED: 0 checksum mismatches
+Saved results in ./measurements_1sAIaq

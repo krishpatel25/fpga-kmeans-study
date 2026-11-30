@@ -1,0 +1,5 @@
+SUMMARY mode 0: n=10 median 125.923 ms (2.0818 GB/s), best 125.892 ms, max 126.365 ms
+SUMMARY mode 1: n=10 median 125.906 ms (2.0821 GB/s), best 125.877 ms, max 126.044 ms
+SUMMARY mode 2: n=10 median 110.399 ms (2.3745 GB/s), best 110.371 ms, max 112.831 ms
+Warm-up checksum mismatches (untimed, excluded): 1
+TEST PASSED: 0 checksum mismatches

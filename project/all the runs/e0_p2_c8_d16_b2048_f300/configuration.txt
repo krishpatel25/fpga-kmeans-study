@@ -1,0 +1,6 @@
+Configuration: e0_p2_c8_d16_b2048_f300
+Kernel: lloyds_algorithm_top (alternating_cluster_state, 2048-point buffer)
+Verified kernel ap_clk (hardware handoff): 300 MHz (clock ID 1, clk_wiz_0_clk_out2)
+Routed WNS: 0.002 ns; WHS: 0.010 ns
+Pendigits N=8192 K=8 D=16 iterations=1000
+1 warm-up + 10 timed hardware runs

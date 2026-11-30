@@ -1,0 +1,7 @@
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=2
+BRAM point buffer: 2048 points (65536 bytes)
+Expected point reads: 262144 bytes per iteration, 262144000 bytes over 1000 iterations (not measured bandwidth)
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 116283.522 us; transfers + kernel + readback: 118697.157 us
+TEST PASSED: 0 mismatches

@@ -1,0 +1,18 @@
+Execution mode: hardware
+DDR read benchmark: N=8192 points x 32 B x 1000 iterations = 262144000 bytes per run
+mode,run,kernel_us,GBps
+CHECKSUM MISMATCH mode 0 run 0: got 0000000000000000 expected 6ccf557fc2932cf8
+0,warmup,108618.213,2.4134
+0,1,108320.624,2.4201
+0,2,108292.216,2.4207
+0,3,108216.619,2.4224
+0,4,108299.595,2.4205
+0,5,108218.468,2.4224
+0,6,108165.301,2.4235
+0,7,108226.618,2.4222
+0,8,108208.362,2.4226
+0,9,108157.594,2.4237
+0,10,108158.104,2.4237
+SUMMARY mode 0: n=10 median 108.218 ms (2.4224 GB/s), best 108.158 ms, max 108.321 ms
+Warm-up checksum mismatches (untimed, excluded): 1
+TEST PASSED: 0 checksum mismatches

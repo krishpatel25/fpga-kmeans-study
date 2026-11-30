@@ -1,0 +1,32 @@
+id,experiment,point,centroid,dimension,buffer,target_MHz,kernel_variant,HLS_ms,peak_resource_pct
+1,Existing image,2,8,16,2048,300,alternating_cluster_state,29.514,71.11
+2,Finalists and baseline,1,8,16,1024,200,clock_buffer_grid,45.676,35.76
+3,Finalists and baseline,2,8,16,1024,300,clock_buffer_grid,42.787,71.11
+4,Finalists and baseline,1,1,1,1024,300,clock_buffer_grid,4425.084,17.31
+5,Finalist clock comparison,1,8,16,1024,100,clock_buffer_grid,91.342,35.56
+6,Finalist clock comparison,1,8,16,1024,150,clock_buffer_grid,60.901,35.83
+7,Finalist clock comparison,1,8,16,1024,300,clock_buffer_grid,56.414,36.29
+8,Finalist clock comparison,2,8,16,1024,100,clock_buffer_grid,91.342,71.11
+9,Finalist clock comparison,2,8,16,1024,150,clock_buffer_grid,60.901,71.11
+10,Finalist clock comparison,2,8,16,1024,200,clock_buffer_grid,45.681,71.11
+11,Centroid sweep,1,1,16,1024,200,clock_buffer_grid,330.051,22.87
+12,Centroid sweep,1,2,16,1024,200,clock_buffer_grid,330.051,25.64
+13,Centroid sweep,1,4,16,1024,200,clock_buffer_grid,248.171,31.81
+14,Dimension sweep,1,8,1,1024,200,clock_buffer_grid,1968.171,21.18
+15,Dimension sweep,1,8,2,1024,200,clock_buffer_grid,1312.811,23.34
+16,Dimension sweep,1,8,4,1024,200,clock_buffer_grid,985.136,27.33
+17,Dimension sweep,1,8,8,1024,200,clock_buffer_grid,780.331,32.12
+18,Point sweep A,1,4,8,1024,100,clock_buffer_grid,1560.652,25.46
+19,Point sweep A,2,4,8,1024,100,clock_buffer_grid,823.372,35.71
+20,Point sweep A,4,4,8,1024,100,clock_buffer_grid,475.212,56.27
+21,Point sweep A,8,4,8,1024,100,clock_buffer_grid,301.132,97.38
+22,Point sweep B,1,1,4,1024,300,clock_buffer_grid,1448.654,18.94
+23,Point sweep B,2,1,4,1024,300,clock_buffer_grid,752.337,22.62
+24,Point sweep B,4,1,4,1024,300,clock_buffer_grid,411.004,29.24
+25,Point sweep B,8,1,4,1024,300,clock_buffer_grid,240.337,43.16
+26,Clock reversal,1,4,16,1024,100,clock_buffer_grid,168.412,31.62
+27,Clock reversal,1,4,16,1024,300,clock_buffer_grid,274.734,31.15
+28,Buffer sweep,1,8,16,256,150,clock_buffer_grid,73.701,35.81
+29,Buffer sweep,1,8,16,2048,150,clock_buffer_grid,58.768,35.84
+30,Accumulator comparison,2,8,16,2048,300,clock_buffer_grid,42.521,71.11
+31,Accumulator comparison,2,8,16,1024,150,alternating_cluster_state,61.154,71.11

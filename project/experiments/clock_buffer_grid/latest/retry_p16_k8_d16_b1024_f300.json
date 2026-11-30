@@ -1,0 +1,1 @@
+{"point": 16, "centroid": 8, "dimension": 16, "buffer": 1024, "clock_id": 1, "MHz": 300, "exit_code": 0, "status": "synthesized", "DSP": 568.8888888888889, "LUT": 304.11139455782313, "FF": 277.86848072562356, "BRAM_18K": 43.51851851851852, "cycles": 9139172, "estimated_ns": 3.213, "peak_percent": 568.8888888888889, "fit": false, "clock_pass": true, "ms": 30.463906666666666}

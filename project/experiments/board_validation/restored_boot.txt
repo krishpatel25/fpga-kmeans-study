@@ -1,0 +1,2 @@
+original and restored BOOT.BIN SHA256 60d4d11cbc0cb7eef380caf8643f44a0d37d354a2768ca100e2a7a3d4f8cf13f
+boot ID 527e9ea8-0099-4e35-807f-8582ef8b7b55

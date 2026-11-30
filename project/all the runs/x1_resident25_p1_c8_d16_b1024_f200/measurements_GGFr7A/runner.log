@@ -1,0 +1,115 @@
+BOOT.BIN: OK
+a.xclbin: OK
+kmeans_host: OK
+data/initial_centers.csv: OK
+data/points.csv: OK
+run_board.sh: OK
+configuration.txt: OK
+Configuration: x1_resident25_p1_c8_d16_b1024_f200
+Kernel: lloyds_algorithm_top (25 percent resident prefix)
+Verified kernel ap_clk (hardware handoff): 200 MHz (clock ID 4, clk_wiz_0_clk_out5)
+Routed WNS: 0.458 ns; WHS: 0.010 ns
+Pendigits N=8192 K=8 D=16 iterations=1000
+1 warm-up + 10 timed hardware runs
+Warm-up (excluded)
+Configuration: x1_resident25_p1_c8_d16_b1024_f200; kernel: lloyds_algorithm_top; linked fixed clock: 200 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Logical DDR point bytes over 1000 iterations with resident prefix: 196673536
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 94627.878 us; transfers + kernel + readback: 104087.734 us
+TEST PASSED: 0 mismatches
+Timed run 1 of 10
+Configuration: x1_resident25_p1_c8_d16_b1024_f200; kernel: lloyds_algorithm_top; linked fixed clock: 200 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Logical DDR point bytes over 1000 iterations with resident prefix: 196673536
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 94665.108 us; transfers + kernel + readback: 97029.943 us
+TEST PASSED: 0 mismatches
+Timed run 2 of 10
+Configuration: x1_resident25_p1_c8_d16_b1024_f200; kernel: lloyds_algorithm_top; linked fixed clock: 200 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Logical DDR point bytes over 1000 iterations with resident prefix: 196673536
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 94683.936 us; transfers + kernel + readback: 97201.350 us
+TEST PASSED: 0 mismatches
+Timed run 3 of 10
+Configuration: x1_resident25_p1_c8_d16_b1024_f200; kernel: lloyds_algorithm_top; linked fixed clock: 200 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Logical DDR point bytes over 1000 iterations with resident prefix: 196673536
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 94663.903 us; transfers + kernel + readback: 97160.292 us
+TEST PASSED: 0 mismatches
+Timed run 4 of 10
+Configuration: x1_resident25_p1_c8_d16_b1024_f200; kernel: lloyds_algorithm_top; linked fixed clock: 200 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Logical DDR point bytes over 1000 iterations with resident prefix: 196673536
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 94706.202 us; transfers + kernel + readback: 97128.820 us
+TEST PASSED: 0 mismatches
+Timed run 5 of 10
+Configuration: x1_resident25_p1_c8_d16_b1024_f200; kernel: lloyds_algorithm_top; linked fixed clock: 200 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Logical DDR point bytes over 1000 iterations with resident prefix: 196673536
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 94702.869 us; transfers + kernel + readback: 97134.556 us
+TEST PASSED: 0 mismatches
+Timed run 6 of 10
+Configuration: x1_resident25_p1_c8_d16_b1024_f200; kernel: lloyds_algorithm_top; linked fixed clock: 200 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Logical DDR point bytes over 1000 iterations with resident prefix: 196673536
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 94759.150 us; transfers + kernel + readback: 97183.509 us
+TEST PASSED: 0 mismatches
+Timed run 7 of 10
+Configuration: x1_resident25_p1_c8_d16_b1024_f200; kernel: lloyds_algorithm_top; linked fixed clock: 200 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Logical DDR point bytes over 1000 iterations with resident prefix: 196673536
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 94720.526 us; transfers + kernel + readback: 97266.348 us
+TEST PASSED: 0 mismatches
+Timed run 8 of 10
+Configuration: x1_resident25_p1_c8_d16_b1024_f200; kernel: lloyds_algorithm_top; linked fixed clock: 200 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Logical DDR point bytes over 1000 iterations with resident prefix: 196673536
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 94735.103 us; transfers + kernel + readback: 97152.957 us
+TEST PASSED: 0 mismatches
+Timed run 9 of 10
+Configuration: x1_resident25_p1_c8_d16_b1024_f200; kernel: lloyds_algorithm_top; linked fixed clock: 200 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Logical DDR point bytes over 1000 iterations with resident prefix: 196673536
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 94663.759 us; transfers + kernel + readback: 97122.962 us
+TEST PASSED: 0 mismatches
+Timed run 10 of 10
+Configuration: x1_resident25_p1_c8_d16_b1024_f200; kernel: lloyds_algorithm_top; linked fixed clock: 200 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Logical DDR point bytes over 1000 iterations with resident prefix: 196673536
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 94699.158 us; transfers + kernel + readback: 97120.471 us
+TEST PASSED: 0 mismatches
+Kernel (ms), n=10: best 94.663759, median 94.701014, max 94.759150
+Transfers + kernel + readback (ms), n=10: best 97.029943, median 97.143756, max 97.266348
+Saved results in ./measurements_GGFr7A

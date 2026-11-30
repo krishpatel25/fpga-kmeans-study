@@ -1,0 +1,28 @@
+TRIAL=0
+K-means: N=4096 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Input points: 131072 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 42972.241 us; transfers + kernel + readback: 45151.100 us
+TEST PASSED: 0 mismatches
+TRIAL=1
+K-means: N=4096 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Input points: 131072 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 43090.576 us; transfers + kernel + readback: 45075.861 us
+TEST PASSED: 0 mismatches
+TRIAL=2
+K-means: N=4096 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Input points: 131072 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 43140.235 us; transfers + kernel + readback: 45218.908 us
+TEST PASSED: 0 mismatches
+TRIAL=3
+K-means: N=4096 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Input points: 131072 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 43042.757 us; transfers + kernel + readback: 45174.956 us
+TEST PASSED: 0 mismatches

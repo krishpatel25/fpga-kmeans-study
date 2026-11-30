@@ -1,0 +1,2 @@
+Verified kernel ap_clk (hardware handoff): 150 MHz (clock ID 0, clk_wiz_0_clk_out1)
+Routed WNS: 2.306 ns; WHS: 0.010 ns

@@ -1,0 +1,10 @@
+configuration,contrast,value,unit
+p1_c8_d16_b1024_f200,2048 to 2049 points,0.13319400000000314,ms
+p1_c8_d16_b1024_f200,3072 to 3073 points,-0.02477700000000027,ms
+p1_c8_d16_b1024_f200,3071 to 3072 points,0.07992300000000085,ms
+x1_resident25_p1_c8_d16_b1024_f200,2048 to 2049 points,0.09076599999999857,ms
+x1_resident25_p1_c8_d16_b1024_f200,3072 to 3073 points,-0.005545999999995388,ms
+x1_resident25_p1_c8_d16_b1024_f200,3071 to 3072 points,-0.006180000000000518,ms
+x1_resident25_p1_c8_d16_b1024_f200,uncached batch slope,12.908689594594598,ms per block across 1000 passes
+x1_resident25_p1_c8_d16_b1024_f200,cached intercept,17.234336797297296,ms
+x1_resident25_p1_c8_d16_b1024_f200,intercept / all-resident time,0.997132406302819,ratio

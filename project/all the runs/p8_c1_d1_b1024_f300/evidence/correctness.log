@@ -1,0 +1,20 @@
+
+K-means baseline: N=8192, K=8, D=16, iterations=1000, point lanes=8
+Fixed-point coordinates: 16 bits; parameterized datapath
+C simulation: checking outputs, not measuring FPGA runtime
+
+P_POINT=8 P_CENTROID=1 P_DIMENSION=1
+BRAM batch capacity=1024 points; full dataset read each iteration
+case points=1 crowded=1: PASS (0 mismatches)
+case points=1023 crowded=0: PASS (0 mismatches)
+case points=1024 crowded=1: PASS (0 mismatches)
+case points=1025 crowded=0: PASS (0 mismatches)
+case points=2049 crowded=1: PASS (0 mismatches)
+case points=17 crowded=1: PASS (0 mismatches)
+case points=19 crowded=0: PASS (0 mismatches)
+case points=16 crowded=0: PASS (0 mismatches)
+Loaded full workload from /scratch/643_vitis_krishp2/point_scaling_nov29/data/pendigits
+case points=8192 crowded=0: PASS (0 mismatches)
+case points=32 crowded=1: PASS (0 mismatches)
+TEST PASSED
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 0

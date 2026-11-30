@@ -1,0 +1,16 @@
+Execution mode: hardware
+DDR read benchmark: N=8192 points x 32 B x 100 iterations = 26214400 bytes per run
+mode,run,kernel_us,GBps
+DIAG mode=0 trial=0 iterations=100 expected=d6ccf5c7c2933042 previous=0000000000000000 got=d6ccf5c7c2933042 sentinel=abc1234500000000
+0,warmup,12919.834,2.0290
+DIAG mode=0 trial=1 iterations=101 expected=ad99eb8fc2933045 previous=d6ccf5c7c2933042 got=ad99eb8fc2933045 sentinel=abc1234500000001
+0,1,12784.584,2.0505
+DIAG mode=0 trial=2 iterations=102 expected=5b33d71fc293304c previous=ad99eb8fc2933045 got=5b33d71fc293304c sentinel=abc1234500000002
+0,2,12903.664,2.0315
+DIAG mode=0 trial=3 iterations=103 expected=b667ae3fc293305a previous=5b33d71fc293304c got=b667ae3fc293305a sentinel=abc1234500000003
+0,3,13019.463,2.0135
+DIAG mode=0 trial=4 iterations=104 expected=6ccf5c7fc2933078 previous=b667ae3fc293305a got=6ccf5c7fc2933078 sentinel=abc1234500000004
+0,4,13139.924,1.9950
+SUMMARY mode 0: n=4 median 12.962 ms (2.0225 GB/s), best 12.785 ms, max 13.140 ms
+Warm-up checksum mismatches (untimed, excluded): 0
+TEST PASSED: 0 checksum mismatches

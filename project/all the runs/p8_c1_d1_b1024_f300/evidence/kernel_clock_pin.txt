@@ -1,0 +1,1 @@
+{'CLKFREQUENCY': '300000000', 'DIR': 'I', 'NAME': 'ap_clk', 'SIGIS': 'clk', 'SIGNAME': 'clk_wiz_0_clk_out2'}

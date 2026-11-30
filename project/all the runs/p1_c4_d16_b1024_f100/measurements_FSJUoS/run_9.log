@@ -1,0 +1,8 @@
+Configuration: p1_c4_d16_b1024_f100; kernel: lloyds_algorithm_top; linked fixed clock: 100 MHz
+K-means: N=8192 K=8 D=16 iterations=1000 point_lanes=1
+BRAM point buffer: 1024 points (32768 bytes)
+Expected point reads: 262144 bytes per iteration, 262144000 bytes over 1000 iterations (not measured bandwidth)
+Input points: 262144 bytes; initial centers: 256 bytes
+Execution mode: hardware
+Kernel event time: 182190.682 us; transfers + kernel + readback: 184568.118 us
+TEST PASSED: 0 mismatches

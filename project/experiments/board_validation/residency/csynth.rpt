@@ -1,0 +1,732 @@
+
+
+================================================================
+== Synthesis Summary Report of 'lloyds_algorithm_top'
+================================================================
++ General Information: 
+    * Date:           Sun Nov 29 16:19:12 2026
+    * Version:        2023.2 (Build 4023990 on Oct 11 2023)
+    * Project:        hls
+    * Solution:       solution (Vitis Kernel Flow Target)
+    * Product family: zynquplus
+    * Target device:  xczu3eg-sbva484-1-i
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +---------------------------------------------------------------------+--------+-------+---------+-----------+----------+---------+------+----------+----------+-----------+-------------+-------------+-----+
+    |                               Modules                               |  Issue |       | Latency |  Latency  | Iteration|         | Trip |          |          |           |             |             |     |
+    |                               & Loops                               |  Type  | Slack | (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined|   BRAM   |    DSP    |      FF     |     LUT     | URAM|
+    +---------------------------------------------------------------------+--------+-------+---------+-----------+----------+---------+------+----------+----------+-----------+-------------+-------------+-----+
+    |+ lloyds_algorithm_top                                               |  Timing|  -0.03|  9137296|  4.569e+07|         -|  9137297|     -|        no|  96 (22%)|  128 (35%)|  28476 (20%)|  26163 (37%)|    -|
+    | + lloyds_algorithm_top_Pipeline_VITIS_LOOP_426_1                    |       -|   0.00|       81|    405.000|         -|       81|     -|        no|         -|          -|    275 (~0%)|    185 (~0%)|    -|
+    |  o VITIS_LOOP_426_1                                                 |       -|   3.65|       79|    395.000|        73|        1|     8|       yes|         -|          -|            -|            -|    -|
+    | + lloyds_algorithm_top_Pipeline_preload_prefix                      |       -|   0.00|     2051|  1.026e+04|         -|     2051|     -|        no|         -|          -|    303 (~0%)|     91 (~0%)|    -|
+    |  o preload_prefix                                                   |       -|   3.65|     2049|  1.024e+04|         3|        1|  2048|       yes|         -|          -|            -|            -|    -|
+    | + lloyds_algorithm_top_Pipeline_VITIS_LOOP_458_5                    |       -|   0.00|       87|    435.000|         -|       87|     -|        no|         -|          -|    748 (~0%)|    1358 (1%)|    -|
+    |  o VITIS_LOOP_458_5                                                 |      II|   3.65|       85|    425.000|        72|        2|     8|       yes|         -|          -|            -|            -|    -|
+    | o VITIS_LOOP_450_4                                                  |       -|   3.65|  9135000|  4.568e+07|      9135|        -|  1000|        no|         -|          -|            -|            -|    -|
+    |  + lloyds_algorithm_top_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2  |  Timing|  -0.03|      130|    650.000|         -|      130|     -|        no|         -|          -|     27 (~0%)|    164 (~0%)|    -|
+    |   o VITIS_LOOP_285_1_VITIS_LOOP_286_2                               |       -|   3.65|      128|    640.000|         2|        1|   128|       yes|         -|          -|            -|            -|    -|
+    |  + process_iteration*                                               |       -|   0.00|     8833|  4.416e+04|         -|     8834|     -|  dataflow|   29 (6%)|  128 (35%)|  17980 (12%)|  13590 (19%)|    -|
+    |   + produce_batches                                                 |       -|   0.00|     8833|  4.416e+04|         -|     8833|     -|        no|         -|          -|    601 (~0%)|    1201 (1%)|    -|
+    |    o VITIS_LOOP_353_1                                               |       -|   3.65|     8832|  4.416e+04|      1104|        -|     8|        no|         -|          -|            -|            -|    -|
+    |     + load_point_batch                                              |       -|   0.00|     1100|  5.500e+03|         -|     1100|     -|        no|         -|          -|    428 (~0%)|    698 (~0%)|    -|
+    |      + load_point_batch_Pipeline_load_batch                         |       -|   0.00|     1027|  5.135e+03|         -|     1027|     -|        no|         -|          -|    294 (~0%)|     85 (~0%)|    -|
+    |       o load_batch                                                  |       -|   3.65|     1025|  5.125e+03|         3|        1|  1024|       yes|         -|          -|            -|            -|    -|
+    |     + produce_batches_Pipeline_copy_cached                          |       -|   0.86|     1026|  5.130e+03|         -|     1026|     -|        no|         -|          -|     67 (~0%)|    134 (~0%)|    -|
+    |      o copy_cached                                                  |       -|   3.65|     1024|  5.120e+03|         2|        1|  1024|       yes|         -|          -|            -|            -|    -|
+    |   + entry_proc                                                      |       -|   1.82|        0|      0.000|         -|        0|     -|        no|         -|          -|      2 (~0%)|     20 (~0%)|    -|
+    |   + consume_batches                                                 |       -|   0.04|     8305|  4.152e+04|         -|     8305|     -|        no|         -|  128 (35%)|  17176 (12%)|  12192 (17%)|    -|
+    |    o VITIS_LOOP_371_1                                               |       -|   3.65|     8304|  4.152e+04|      1038|        -|     8|        no|         -|          -|            -|            -|    -|
+    |     + compute_batch                                                 |       -|   0.04|     1035|  5.175e+03|         -|     1035|     -|        no|         -|  128 (35%)|  17098 (12%)|  12004 (17%)|    -|
+    |      o point_groups                                                 |       -|   3.65|     1033|  5.165e+03|        11|        1|  1024|       yes|         -|          -|            -|            -|    -|
+    |  + lloyds_algorithm_top_Pipeline_VITIS_LOOP_310_1_VITIS_LOOP_323_3  |       -|   0.05|      166|    830.000|         -|      166|     -|        no|         -|          -|    3817 (2%)|    5397 (7%)|    -|
+    |   o VITIS_LOOP_310_1_VITIS_LOOP_323_3                               |       -|   3.65|      164|    820.000|        38|        1|   128|       yes|         -|          -|            -|            -|    -|
+    +---------------------------------------------------------------------+--------+-------+---------+-----------+----------+---------+------+----------+----------+-----------+-------------+-------------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* M_AXI
++-------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| Interface   | Data Width | Address Width | Latency | Offset | Register | Max Widen | Max Read     | Max Write    | Num Read    | Num Write   | Resource Estimate |
+|             | (SW->HW)   |               |         |        |          | Bitwidth  | Burst Length | Burst Length | Outstanding | Outstanding |                   |
++-------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| m_axi_gmem0 | 256 -> 256 | 64            | 64      | slave  | 0        | 512       | 16           | 16           | 16          | 16          | BRAM=30           |
++-------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+
+* S_AXILITE Interfaces
++---------------+------------+---------------+--------+----------+
+| Interface     | Data Width | Address Width | Offset | Register |
++---------------+------------+---------------+--------+----------+
+| s_axi_control | 32         | 7             | 16     | 0        |
++---------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++---------------+------------------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+| Interface     | Register         | Offset | Width | Access | Description                      | Bit Fields                                                                         |
++---------------+------------------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+| s_axi_control | CTRL             | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 4=AP_CONTINUE 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER             | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                                           |
+| s_axi_control | IP_IER           | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                                      |
+| s_axi_control | IP_ISR           | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                                      |
+| s_axi_control | data_1           | 0x10   | 32    | W      | Data signal of data              |                                                                                    |
+| s_axi_control | data_2           | 0x14   | 32    | W      | Data signal of data              |                                                                                    |
+| s_axi_control | cntr_pos_init_1  | 0x1c   | 32    | W      | Data signal of cntr_pos_init     |                                                                                    |
+| s_axi_control | cntr_pos_init_2  | 0x20   | 32    | W      | Data signal of cntr_pos_init     |                                                                                    |
+| s_axi_control | n                | 0x28   | 32    | W      | Data signal of n                 |                                                                                    |
+| s_axi_control | k                | 0x30   | 32    | W      | Data signal of k                 |                                                                                    |
+| s_axi_control | distortion_out_1 | 0x38   | 32    | W      | Data signal of distortion_out    |                                                                                    |
+| s_axi_control | distortion_out_2 | 0x3c   | 32    | W      | Data signal of distortion_out    |                                                                                    |
+| s_axi_control | clusters_out_1   | 0x44   | 32    | W      | Data signal of clusters_out      |                                                                                    |
+| s_axi_control | clusters_out_2   | 0x48   | 32    | W      | Data signal of clusters_out      |                                                                                    |
++---------------+------------------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+---------------+-----------+
+| Interface | Type          | Ports     |
++-----------+---------------+-----------+
+| ap_clk    | clock         | ap_clk    |
+| ap_rst_n  | reset         | ap_rst_n  |
+| interrupt | interrupt     | interrupt |
+| ap_ctrl   | ap_ctrl_chain |           |
++-----------+---------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------------+-----------+--------------+
+| Argument       | Direction | Datatype     |
++----------------+-----------+--------------+
+| data           | inout     | pointer      |
+| cntr_pos_init  | inout     | pointer      |
+| n              | in        | unsigned int |
+| k              | in        | unsigned int |
+| distortion_out | inout     | pointer      |
+| clusters_out   | inout     | pointer      |
++----------------+-----------+--------------+
+
+* SW-to-HW Mapping
++----------------+---------------+-----------+----------+--------------------------------------------+
+| Argument       | HW Interface  | HW Type   | HW Usage | HW Info                                    |
++----------------+---------------+-----------+----------+--------------------------------------------+
+| data           | m_axi_gmem0   | interface |          |                                            |
+| data           | s_axi_control | register  | offset   | name=data_1 offset=0x10 range=32           |
+| data           | s_axi_control | register  | offset   | name=data_2 offset=0x14 range=32           |
+| cntr_pos_init  | m_axi_gmem0   | interface |          |                                            |
+| cntr_pos_init  | s_axi_control | register  | offset   | name=cntr_pos_init_1 offset=0x1c range=32  |
+| cntr_pos_init  | s_axi_control | register  | offset   | name=cntr_pos_init_2 offset=0x20 range=32  |
+| n              | s_axi_control | register  |          | name=n offset=0x28 range=32                |
+| k              | s_axi_control | register  |          | name=k offset=0x30 range=32                |
+| distortion_out | m_axi_gmem0   | interface |          |                                            |
+| distortion_out | s_axi_control | register  | offset   | name=distortion_out_1 offset=0x38 range=32 |
+| distortion_out | s_axi_control | register  | offset   | name=distortion_out_2 offset=0x3c range=32 |
+| clusters_out   | m_axi_gmem0   | interface |          |                                            |
+| clusters_out   | s_axi_control | register  | offset   | name=clusters_out_1 offset=0x44 range=32   |
+| clusters_out   | s_axi_control | register  | offset   | name=clusters_out_2 offset=0x48 range=32   |
++----------------+---------------+-----------+----------+--------------------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+-----------+----------+-------+----------------+----------------------------------------------------------------------------------------------------------------+
+| HW Interface | Direction | Length   | Width | Loop           | Loop Location                                                                                                  |
++--------------+-----------+----------+-------+----------------+----------------------------------------------------------------------------------------------------------------+
+| m_axi_gmem0  | read      | variable | 256   | load_batch     | /scratch/643_vitis_krishp2/residency25_nov29/experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:170:14 |
+| m_axi_gmem0  | read      | variable | 256   | preload_prefix | /scratch/643_vitis_krishp2/residency25_nov29/experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:439:21 |
++--------------+-----------+----------+-------+----------------+----------------------------------------------------------------------------------------------------------------+
+
+* All M_AXI Variable Accesses
++--------------+----------------+----------------------------------------------------------------------------------------------------------------+-----------+--------------+----------+----------------+----------------------------------------------------------------------------------------------------------------+------------+--------------------------------------------------------------------------------------+
+| HW Interface | Variable       | Access Location                                                                                                | Direction | Burst Status | Length   | Loop           | Loop Location                                                                                                  | Resolution | Problem                                                                              |
++--------------+----------------+----------------------------------------------------------------------------------------------------------------+-----------+--------------+----------+----------------+----------------------------------------------------------------------------------------------------------------+------------+--------------------------------------------------------------------------------------+
+| m_axi_gmem0  | clusters_out   | /scratch/643_vitis_krishp2/residency25_nov29/experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:460:23 | write     | Fail         |          |                |                                                                                                                | 214-227    | Volatile or Atomic access cannot be transformed                                      |
+| m_axi_gmem0  | distortion_out | /scratch/643_vitis_krishp2/residency25_nov29/experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:461:26 | write     | Fail         |          |                |                                                                                                                | 214-227    | Volatile or Atomic access cannot be transformed                                      |
+| m_axi_gmem0  | data           | /scratch/643_vitis_krishp2/residency25_nov29/experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:25:11 | read      | Widen Fail   |          | load_batch     | /scratch/643_vitis_krishp2/residency25_nov29/experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:170:14 | 214-307    | Could not widen since type i256 size is greater than or equal to alignment 32(bytes) |
+| m_axi_gmem0  | data           | /scratch/643_vitis_krishp2/residency25_nov29/experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:25:11 | read      | Widen Fail   |          | preload_prefix | /scratch/643_vitis_krishp2/residency25_nov29/experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:439:21 | 214-234    | Sequential access length is not divisible by 2                                       |
+| m_axi_gmem0  | data           | /scratch/643_vitis_krishp2/residency25_nov29/experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:25:11 | read      | Inferred     | variable | load_batch     | /scratch/643_vitis_krishp2/residency25_nov29/experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:170:14 |            |                                                                                      |
+| m_axi_gmem0  | data           | /scratch/643_vitis_krishp2/residency25_nov29/experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:25:11 | read      | Inferred     | variable | preload_prefix | /scratch/643_vitis_krishp2/residency25_nov29/experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:439:21 |            |                                                                                      |
++--------------+----------------+----------------------------------------------------------------------------------------------------------------+-----------+--------------+----------+----------------+----------------------------------------------------------------------------------------------------------------+------------+--------------------------------------------------------------------------------------+
+
+    * Resolution URL: docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+
+================================================================
+== Bind Op Report
+================================================================
++--------------------------------------------------------------------+-----+--------+---------------------+-----+-----------+---------+
+| Name                                                               | DSP | Pragma | Variable            | Op  | Impl      | Latency |
++--------------------------------------------------------------------+-----+--------+---------------------+-----+-----------+---------+
+| + lloyds_algorithm_top                                             | 128 |        |                     |     |           |         |
+|   add_ln426_fu_1476_p2                                             |     |        | add_ln426           | add | fabric    | 0       |
+|   add_ln438_fu_1498_p2                                             |     |        | add_ln438           | add | fabric    | 0       |
+|   sub_ln439_fu_1482_p2                                             |     |        | sub_ln439           | sub | fabric    | 0       |
+|   iter_2_fu_1578_p2                                                |     |        | iter_2              | add | fabric    | 0       |
+|  + lloyds_algorithm_top_Pipeline_VITIS_LOOP_426_1                  | 0   |        |                     |     |           |         |
+|    c_4_fu_434_p2                                                   |     |        | c_4                 | add | fabric    | 0       |
+|    add_ln429_fu_456_p2                                             |     |        | add_ln429           | add | fabric    | 0       |
+|  + lloyds_algorithm_top_Pipeline_preload_prefix                    | 0   |        |                     |     |           |         |
+|    add_ln439_fu_118_p2                                             |     |        | add_ln439           | add | fabric    | 0       |
+|  + lloyds_algorithm_top_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2 | 0   |        |                     |     |           |         |
+|    add_ln285_fu_382_p2                                             |     |        | add_ln285           | add | fabric    | 0       |
+|    add_ln285_1_fu_408_p2                                           |     |        | add_ln285_1         | add | fabric    | 0       |
+|    add_ln286_fu_448_p2                                             |     |        | add_ln286           | add | fabric    | 0       |
+|  + lloyds_algorithm_top_Pipeline_VITIS_LOOP_458_5                  | 0   |        |                     |     |           |         |
+|    c_2_fu_185_p2                                                   |     |        | c_2                 | add | fabric    | 0       |
+|    add_ln460_fu_213_p2                                             |     |        | add_ln460           | add | fabric    | 0       |
+|    add_ln461_fu_255_p2                                             |     |        | add_ln461           | add | fabric    | 0       |
+|  + process_iteration                                               | 128 |        |                     |     |           |         |
+|   + produce_batches                                                | 0   |        |                     |     |           |         |
+|     sub_ln357_fu_234_p2                                            |     |        | sub_ln357           | sub | fabric    | 0       |
+|     add_ln353_fu_287_p2                                            |     |        | add_ln353           | add | fabric    | 0       |
+|     add_ln353_1_fu_292_p2                                          |     |        | add_ln353_1         | add | fabric    | 0       |
+|    + load_point_batch                                              | 0   |        |                     |     |           |         |
+|      add_ln170_fu_100_p2                                           |     |        | add_ln170           | add | fabric    | 0       |
+|     + load_point_batch_Pipeline_load_batch                         | 0   |        |                     |     |           |         |
+|       add_ln170_fu_112_p2                                          |     |        | add_ln170           | add | fabric    | 0       |
+|    + produce_batches_Pipeline_copy_cached                          | 0   |        |                     |     |           |         |
+|      add_ln359_fu_113_p2                                           |     |        | add_ln359           | add | fabric    | 0       |
+|      add_ln362_fu_123_p2                                           |     |        | add_ln362           | add | fabric    | 0       |
+|   + consume_batches                                                | 128 |        |                     |     |           |         |
+|     sub_ln375_fu_705_p2                                            |     |        | sub_ln375           | sub | fabric    | 0       |
+|     offset_3_fu_739_p2                                             |     |        | offset_3            | add | fabric    | 0       |
+|    + compute_batch                                                 | 128 |        |                     |     |           |         |
+|      add_ln345_fu_2454_p2                                          |     |        | add_ln345           | add | fabric    | 0       |
+|      delta_fu_2627_p2                                              |     |        | delta               | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U175                                       | 1   | yes    | result_unscaled     | mul | auto_pipe | 1       |
+|      delta_1_fu_2645_p2                                            |     |        | delta_1             | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U176                                       | 1   | yes    | result_unscaled_1   | mul | auto_pipe | 1       |
+|      delta_2_fu_2663_p2                                            |     |        | delta_2             | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U177                                       | 1   | yes    | result_unscaled_2   | mul | auto_pipe | 1       |
+|      delta_3_fu_2681_p2                                            |     |        | delta_3             | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U178                                       | 1   | yes    | result_unscaled_3   | mul | auto_pipe | 1       |
+|      delta_4_fu_2699_p2                                            |     |        | delta_4             | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U179                                       | 1   | yes    | result_unscaled_4   | mul | auto_pipe | 1       |
+|      delta_5_fu_2717_p2                                            |     |        | delta_5             | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U180                                       | 1   | yes    | result_unscaled_5   | mul | auto_pipe | 1       |
+|      delta_6_fu_2735_p2                                            |     |        | delta_6             | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U181                                       | 1   | yes    | result_unscaled_6   | mul | auto_pipe | 1       |
+|      delta_7_fu_2753_p2                                            |     |        | delta_7             | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U182                                       | 1   | yes    | result_unscaled_7   | mul | auto_pipe | 1       |
+|      delta_8_fu_2771_p2                                            |     |        | delta_8             | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U183                                       | 1   | yes    | result_unscaled_8   | mul | auto_pipe | 1       |
+|      delta_9_fu_2789_p2                                            |     |        | delta_9             | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U184                                       | 1   | yes    | result_unscaled_9   | mul | auto_pipe | 1       |
+|      delta_10_fu_2807_p2                                           |     |        | delta_10            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U185                                       | 1   | yes    | result_unscaled_10  | mul | auto_pipe | 1       |
+|      delta_11_fu_2825_p2                                           |     |        | delta_11            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U186                                       | 1   | yes    | result_unscaled_11  | mul | auto_pipe | 1       |
+|      delta_12_fu_2843_p2                                           |     |        | delta_12            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U187                                       | 1   | yes    | result_unscaled_12  | mul | auto_pipe | 1       |
+|      delta_13_fu_2861_p2                                           |     |        | delta_13            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U188                                       | 1   | yes    | result_unscaled_13  | mul | auto_pipe | 1       |
+|      delta_14_fu_2879_p2                                           |     |        | delta_14            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U189                                       | 1   | yes    | result_unscaled_14  | mul | auto_pipe | 1       |
+|      delta_15_fu_2897_p2                                           |     |        | delta_15            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U190                                       | 1   | yes    | result_unscaled_15  | mul | auto_pipe | 1       |
+|      add_ln242_fu_3800_p2                                          |     |        | add_ln242           | add | fabric    | 0       |
+|      add_ln242_1_fu_3806_p2                                        |     |        | add_ln242_1         | add | fabric    | 0       |
+|      add_ln242_2_fu_5702_p2                                        |     |        | add_ln242_2         | add | fabric    | 0       |
+|      add_ln242_3_fu_3812_p2                                        |     |        | add_ln242_3         | add | fabric    | 0       |
+|      add_ln242_4_fu_3818_p2                                        |     |        | add_ln242_4         | add | fabric    | 0       |
+|      add_ln242_5_fu_5714_p2                                        |     |        | add_ln242_5         | add | fabric    | 0       |
+|      add_ln242_7_fu_3824_p2                                        |     |        | add_ln242_7         | add | fabric    | 0       |
+|      add_ln242_8_fu_3830_p2                                        |     |        | add_ln242_8         | add | fabric    | 0       |
+|      add_ln242_10_fu_3836_p2                                       |     |        | add_ln242_10        | add | fabric    | 0       |
+|      add_ln242_11_fu_3842_p2                                       |     |        | add_ln242_11        | add | fabric    | 0       |
+|      add_ln242_12_fu_5744_p2                                       |     |        | add_ln242_12        | add | fabric    | 0       |
+|      delta_16_fu_2912_p2                                           |     |        | delta_16            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U191                                       | 1   | yes    | result_unscaled_16  | mul | auto_pipe | 1       |
+|      delta_17_fu_2927_p2                                           |     |        | delta_17            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U192                                       | 1   | yes    | result_unscaled_17  | mul | auto_pipe | 1       |
+|      delta_18_fu_2942_p2                                           |     |        | delta_18            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U193                                       | 1   | yes    | result_unscaled_18  | mul | auto_pipe | 1       |
+|      delta_19_fu_2957_p2                                           |     |        | delta_19            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U194                                       | 1   | yes    | result_unscaled_19  | mul | auto_pipe | 1       |
+|      delta_20_fu_2972_p2                                           |     |        | delta_20            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U195                                       | 1   | yes    | result_unscaled_20  | mul | auto_pipe | 1       |
+|      delta_21_fu_2987_p2                                           |     |        | delta_21            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U196                                       | 1   | yes    | result_unscaled_21  | mul | auto_pipe | 1       |
+|      delta_22_fu_3002_p2                                           |     |        | delta_22            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U197                                       | 1   | yes    | result_unscaled_22  | mul | auto_pipe | 1       |
+|      delta_23_fu_3017_p2                                           |     |        | delta_23            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U198                                       | 1   | yes    | result_unscaled_23  | mul | auto_pipe | 1       |
+|      delta_24_fu_3032_p2                                           |     |        | delta_24            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U199                                       | 1   | yes    | result_unscaled_24  | mul | auto_pipe | 1       |
+|      delta_25_fu_3047_p2                                           |     |        | delta_25            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U200                                       | 1   | yes    | result_unscaled_25  | mul | auto_pipe | 1       |
+|      delta_26_fu_3062_p2                                           |     |        | delta_26            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U201                                       | 1   | yes    | result_unscaled_26  | mul | auto_pipe | 1       |
+|      delta_27_fu_3077_p2                                           |     |        | delta_27            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U202                                       | 1   | yes    | result_unscaled_27  | mul | auto_pipe | 1       |
+|      delta_28_fu_3092_p2                                           |     |        | delta_28            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U203                                       | 1   | yes    | result_unscaled_28  | mul | auto_pipe | 1       |
+|      delta_29_fu_3107_p2                                           |     |        | delta_29            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U204                                       | 1   | yes    | result_unscaled_29  | mul | auto_pipe | 1       |
+|      delta_30_fu_3122_p2                                           |     |        | delta_30            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U205                                       | 1   | yes    | result_unscaled_30  | mul | auto_pipe | 1       |
+|      delta_31_fu_3137_p2                                           |     |        | delta_31            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U206                                       | 1   | yes    | result_unscaled_31  | mul | auto_pipe | 1       |
+|      add_ln242_15_fu_4136_p2                                       |     |        | add_ln242_15        | add | fabric    | 0       |
+|      add_ln242_16_fu_4142_p2                                       |     |        | add_ln242_16        | add | fabric    | 0       |
+|      add_ln242_17_fu_5768_p2                                       |     |        | add_ln242_17        | add | fabric    | 0       |
+|      add_ln242_18_fu_4148_p2                                       |     |        | add_ln242_18        | add | fabric    | 0       |
+|      add_ln242_19_fu_4154_p2                                       |     |        | add_ln242_19        | add | fabric    | 0       |
+|      add_ln242_20_fu_5780_p2                                       |     |        | add_ln242_20        | add | fabric    | 0       |
+|      add_ln242_22_fu_4160_p2                                       |     |        | add_ln242_22        | add | fabric    | 0       |
+|      add_ln242_23_fu_4166_p2                                       |     |        | add_ln242_23        | add | fabric    | 0       |
+|      add_ln242_25_fu_4172_p2                                       |     |        | add_ln242_25        | add | fabric    | 0       |
+|      add_ln242_26_fu_4178_p2                                       |     |        | add_ln242_26        | add | fabric    | 0       |
+|      add_ln242_27_fu_5810_p2                                       |     |        | add_ln242_27        | add | fabric    | 0       |
+|      delta_32_fu_4184_p2                                           |     |        | delta_32            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U231                                       | 1   | yes    | result_unscaled_32  | mul | auto_pipe | 1       |
+|      delta_33_fu_4198_p2                                           |     |        | delta_33            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U232                                       | 1   | yes    | result_unscaled_33  | mul | auto_pipe | 1       |
+|      delta_34_fu_4212_p2                                           |     |        | delta_34            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U233                                       | 1   | yes    | result_unscaled_34  | mul | auto_pipe | 1       |
+|      delta_35_fu_4226_p2                                           |     |        | delta_35            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U234                                       | 1   | yes    | result_unscaled_35  | mul | auto_pipe | 1       |
+|      delta_36_fu_3152_p2                                           |     |        | delta_36            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U207                                       | 1   | yes    | result_unscaled_36  | mul | auto_pipe | 1       |
+|      delta_37_fu_4258_p2                                           |     |        | delta_37            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U235                                       | 1   | yes    | result_unscaled_37  | mul | auto_pipe | 1       |
+|      delta_38_fu_3167_p2                                           |     |        | delta_38            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U208                                       | 1   | yes    | result_unscaled_38  | mul | auto_pipe | 1       |
+|      delta_39_fu_3182_p2                                           |     |        | delta_39            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U209                                       | 1   | yes    | result_unscaled_39  | mul | auto_pipe | 1       |
+|      delta_40_fu_4308_p2                                           |     |        | delta_40            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U236                                       | 1   | yes    | result_unscaled_40  | mul | auto_pipe | 1       |
+|      delta_41_fu_4322_p2                                           |     |        | delta_41            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U237                                       | 1   | yes    | result_unscaled_41  | mul | auto_pipe | 1       |
+|      delta_42_fu_4336_p2                                           |     |        | delta_42            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U238                                       | 1   | yes    | result_unscaled_42  | mul | auto_pipe | 1       |
+|      delta_43_fu_4350_p2                                           |     |        | delta_43            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U239                                       | 1   | yes    | result_unscaled_43  | mul | auto_pipe | 1       |
+|      delta_44_fu_4364_p2                                           |     |        | delta_44            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U240                                       | 1   | yes    | result_unscaled_44  | mul | auto_pipe | 1       |
+|      delta_45_fu_4378_p2                                           |     |        | delta_45            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U241                                       | 1   | yes    | result_unscaled_45  | mul | auto_pipe | 1       |
+|      delta_46_fu_4392_p2                                           |     |        | delta_46            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U242                                       | 1   | yes    | result_unscaled_46  | mul | auto_pipe | 1       |
+|      delta_47_fu_3197_p2                                           |     |        | delta_47            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U210                                       | 1   | yes    | result_unscaled_47  | mul | auto_pipe | 1       |
+|      add_ln242_30_fu_6044_p2                                       |     |        | add_ln242_30        | add | fabric    | 0       |
+|      add_ln242_31_fu_6050_p2                                       |     |        | add_ln242_31        | add | fabric    | 0       |
+|      add_ln242_32_fu_7538_p2                                       |     |        | add_ln242_32        | add | fabric    | 0       |
+|      add_ln242_33_fu_6056_p2                                       |     |        | add_ln242_33        | add | fabric    | 0       |
+|      add_ln242_34_fu_6062_p2                                       |     |        | add_ln242_34        | add | fabric    | 0       |
+|      add_ln242_35_fu_7550_p2                                       |     |        | add_ln242_35        | add | fabric    | 0       |
+|      add_ln242_37_fu_6068_p2                                       |     |        | add_ln242_37        | add | fabric    | 0       |
+|      add_ln242_38_fu_6078_p2                                       |     |        | add_ln242_38        | add | fabric    | 0       |
+|      add_ln242_40_fu_4424_p2                                       |     |        | add_ln242_40        | add | fabric    | 0       |
+|      add_ln242_41_fu_4430_p2                                       |     |        | add_ln242_41        | add | fabric    | 0       |
+|      add_ln242_42_fu_6100_p2                                       |     |        | add_ln242_42        | add | fabric    | 0       |
+|      delta_48_fu_4436_p2                                           |     |        | delta_48            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U243                                       | 1   | yes    | result_unscaled_48  | mul | auto_pipe | 1       |
+|      delta_49_fu_4450_p2                                           |     |        | delta_49            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U244                                       | 1   | yes    | result_unscaled_49  | mul | auto_pipe | 1       |
+|      delta_50_fu_4464_p2                                           |     |        | delta_50            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U245                                       | 1   | yes    | result_unscaled_50  | mul | auto_pipe | 1       |
+|      delta_51_fu_4478_p2                                           |     |        | delta_51            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U246                                       | 1   | yes    | result_unscaled_51  | mul | auto_pipe | 1       |
+|      delta_52_fu_3212_p2                                           |     |        | delta_52            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U211                                       | 1   | yes    | result_unscaled_52  | mul | auto_pipe | 1       |
+|      delta_53_fu_4510_p2                                           |     |        | delta_53            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U247                                       | 1   | yes    | result_unscaled_53  | mul | auto_pipe | 1       |
+|      delta_54_fu_3227_p2                                           |     |        | delta_54            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U212                                       | 1   | yes    | result_unscaled_54  | mul | auto_pipe | 1       |
+|      delta_55_fu_3242_p2                                           |     |        | delta_55            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U213                                       | 1   | yes    | result_unscaled_55  | mul | auto_pipe | 1       |
+|      delta_56_fu_4560_p2                                           |     |        | delta_56            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U248                                       | 1   | yes    | result_unscaled_56  | mul | auto_pipe | 1       |
+|      delta_57_fu_4574_p2                                           |     |        | delta_57            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U249                                       | 1   | yes    | result_unscaled_57  | mul | auto_pipe | 1       |
+|      delta_58_fu_4588_p2                                           |     |        | delta_58            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U250                                       | 1   | yes    | result_unscaled_58  | mul | auto_pipe | 1       |
+|      delta_59_fu_4602_p2                                           |     |        | delta_59            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U251                                       | 1   | yes    | result_unscaled_59  | mul | auto_pipe | 1       |
+|      delta_60_fu_4616_p2                                           |     |        | delta_60            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U252                                       | 1   | yes    | result_unscaled_60  | mul | auto_pipe | 1       |
+|      delta_61_fu_4630_p2                                           |     |        | delta_61            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U253                                       | 1   | yes    | result_unscaled_61  | mul | auto_pipe | 1       |
+|      delta_62_fu_4644_p2                                           |     |        | delta_62            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U254                                       | 1   | yes    | result_unscaled_62  | mul | auto_pipe | 1       |
+|      delta_63_fu_3257_p2                                           |     |        | delta_63            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U214                                       | 1   | yes    | result_unscaled_63  | mul | auto_pipe | 1       |
+|      add_ln242_45_fu_6328_p2                                       |     |        | add_ln242_45        | add | fabric    | 0       |
+|      add_ln242_46_fu_6334_p2                                       |     |        | add_ln242_46        | add | fabric    | 0       |
+|      add_ln242_47_fu_7573_p2                                       |     |        | add_ln242_47        | add | fabric    | 0       |
+|      add_ln242_48_fu_6340_p2                                       |     |        | add_ln242_48        | add | fabric    | 0       |
+|      add_ln242_49_fu_6346_p2                                       |     |        | add_ln242_49        | add | fabric    | 0       |
+|      add_ln242_50_fu_7585_p2                                       |     |        | add_ln242_50        | add | fabric    | 0       |
+|      add_ln242_52_fu_6352_p2                                       |     |        | add_ln242_52        | add | fabric    | 0       |
+|      add_ln242_53_fu_6362_p2                                       |     |        | add_ln242_53        | add | fabric    | 0       |
+|      add_ln242_55_fu_4676_p2                                       |     |        | add_ln242_55        | add | fabric    | 0       |
+|      add_ln242_56_fu_4682_p2                                       |     |        | add_ln242_56        | add | fabric    | 0       |
+|      add_ln242_57_fu_6384_p2                                       |     |        | add_ln242_57        | add | fabric    | 0       |
+|      delta_64_fu_4688_p2                                           |     |        | delta_64            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U255                                       | 1   | yes    | result_unscaled_64  | mul | auto_pipe | 1       |
+|      delta_65_fu_4702_p2                                           |     |        | delta_65            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U256                                       | 1   | yes    | result_unscaled_65  | mul | auto_pipe | 1       |
+|      delta_66_fu_4716_p2                                           |     |        | delta_66            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U257                                       | 1   | yes    | result_unscaled_66  | mul | auto_pipe | 1       |
+|      delta_67_fu_4730_p2                                           |     |        | delta_67            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U258                                       | 1   | yes    | result_unscaled_67  | mul | auto_pipe | 1       |
+|      delta_68_fu_3272_p2                                           |     |        | delta_68            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U215                                       | 1   | yes    | result_unscaled_68  | mul | auto_pipe | 1       |
+|      delta_69_fu_4762_p2                                           |     |        | delta_69            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U259                                       | 1   | yes    | result_unscaled_69  | mul | auto_pipe | 1       |
+|      delta_70_fu_3287_p2                                           |     |        | delta_70            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U216                                       | 1   | yes    | result_unscaled_70  | mul | auto_pipe | 1       |
+|      delta_71_fu_3302_p2                                           |     |        | delta_71            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U217                                       | 1   | yes    | result_unscaled_71  | mul | auto_pipe | 1       |
+|      delta_72_fu_4812_p2                                           |     |        | delta_72            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U260                                       | 1   | yes    | result_unscaled_72  | mul | auto_pipe | 1       |
+|      delta_73_fu_4826_p2                                           |     |        | delta_73            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U261                                       | 1   | yes    | result_unscaled_73  | mul | auto_pipe | 1       |
+|      delta_74_fu_4840_p2                                           |     |        | delta_74            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U262                                       | 1   | yes    | result_unscaled_74  | mul | auto_pipe | 1       |
+|      delta_75_fu_4854_p2                                           |     |        | delta_75            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U263                                       | 1   | yes    | result_unscaled_75  | mul | auto_pipe | 1       |
+|      delta_76_fu_4868_p2                                           |     |        | delta_76            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U264                                       | 1   | yes    | result_unscaled_76  | mul | auto_pipe | 1       |
+|      delta_77_fu_4882_p2                                           |     |        | delta_77            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U265                                       | 1   | yes    | result_unscaled_77  | mul | auto_pipe | 1       |
+|      delta_78_fu_4896_p2                                           |     |        | delta_78            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U266                                       | 1   | yes    | result_unscaled_78  | mul | auto_pipe | 1       |
+|      delta_79_fu_3317_p2                                           |     |        | delta_79            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U218                                       | 1   | yes    | result_unscaled_79  | mul | auto_pipe | 1       |
+|      add_ln242_60_fu_6612_p2                                       |     |        | add_ln242_60        | add | fabric    | 0       |
+|      add_ln242_61_fu_6618_p2                                       |     |        | add_ln242_61        | add | fabric    | 0       |
+|      add_ln242_62_fu_7608_p2                                       |     |        | add_ln242_62        | add | fabric    | 0       |
+|      add_ln242_63_fu_6624_p2                                       |     |        | add_ln242_63        | add | fabric    | 0       |
+|      add_ln242_64_fu_6630_p2                                       |     |        | add_ln242_64        | add | fabric    | 0       |
+|      add_ln242_65_fu_7620_p2                                       |     |        | add_ln242_65        | add | fabric    | 0       |
+|      add_ln242_67_fu_6636_p2                                       |     |        | add_ln242_67        | add | fabric    | 0       |
+|      add_ln242_68_fu_6646_p2                                       |     |        | add_ln242_68        | add | fabric    | 0       |
+|      add_ln242_70_fu_4928_p2                                       |     |        | add_ln242_70        | add | fabric    | 0       |
+|      add_ln242_71_fu_4934_p2                                       |     |        | add_ln242_71        | add | fabric    | 0       |
+|      add_ln242_72_fu_6668_p2                                       |     |        | add_ln242_72        | add | fabric    | 0       |
+|      delta_80_fu_4940_p2                                           |     |        | delta_80            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U267                                       | 1   | yes    | result_unscaled_80  | mul | auto_pipe | 1       |
+|      delta_81_fu_4954_p2                                           |     |        | delta_81            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U268                                       | 1   | yes    | result_unscaled_81  | mul | auto_pipe | 1       |
+|      delta_82_fu_4968_p2                                           |     |        | delta_82            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U269                                       | 1   | yes    | result_unscaled_82  | mul | auto_pipe | 1       |
+|      delta_83_fu_4982_p2                                           |     |        | delta_83            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U270                                       | 1   | yes    | result_unscaled_83  | mul | auto_pipe | 1       |
+|      delta_84_fu_3332_p2                                           |     |        | delta_84            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U219                                       | 1   | yes    | result_unscaled_84  | mul | auto_pipe | 1       |
+|      delta_85_fu_5014_p2                                           |     |        | delta_85            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U271                                       | 1   | yes    | result_unscaled_85  | mul | auto_pipe | 1       |
+|      delta_86_fu_3347_p2                                           |     |        | delta_86            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U220                                       | 1   | yes    | result_unscaled_86  | mul | auto_pipe | 1       |
+|      delta_87_fu_3362_p2                                           |     |        | delta_87            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U221                                       | 1   | yes    | result_unscaled_87  | mul | auto_pipe | 1       |
+|      delta_88_fu_5064_p2                                           |     |        | delta_88            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U272                                       | 1   | yes    | result_unscaled_88  | mul | auto_pipe | 1       |
+|      delta_89_fu_5078_p2                                           |     |        | delta_89            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U273                                       | 1   | yes    | result_unscaled_89  | mul | auto_pipe | 1       |
+|      delta_90_fu_5092_p2                                           |     |        | delta_90            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U274                                       | 1   | yes    | result_unscaled_90  | mul | auto_pipe | 1       |
+|      delta_91_fu_5106_p2                                           |     |        | delta_91            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U275                                       | 1   | yes    | result_unscaled_91  | mul | auto_pipe | 1       |
+|      delta_92_fu_5120_p2                                           |     |        | delta_92            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U276                                       | 1   | yes    | result_unscaled_92  | mul | auto_pipe | 1       |
+|      delta_93_fu_5134_p2                                           |     |        | delta_93            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U277                                       | 1   | yes    | result_unscaled_93  | mul | auto_pipe | 1       |
+|      delta_94_fu_5148_p2                                           |     |        | delta_94            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U278                                       | 1   | yes    | result_unscaled_94  | mul | auto_pipe | 1       |
+|      delta_95_fu_3377_p2                                           |     |        | delta_95            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U222                                       | 1   | yes    | result_unscaled_95  | mul | auto_pipe | 1       |
+|      add_ln242_75_fu_6896_p2                                       |     |        | add_ln242_75        | add | fabric    | 0       |
+|      add_ln242_76_fu_6902_p2                                       |     |        | add_ln242_76        | add | fabric    | 0       |
+|      add_ln242_77_fu_7643_p2                                       |     |        | add_ln242_77        | add | fabric    | 0       |
+|      add_ln242_78_fu_6908_p2                                       |     |        | add_ln242_78        | add | fabric    | 0       |
+|      add_ln242_79_fu_6914_p2                                       |     |        | add_ln242_79        | add | fabric    | 0       |
+|      add_ln242_80_fu_7655_p2                                       |     |        | add_ln242_80        | add | fabric    | 0       |
+|      add_ln242_82_fu_6920_p2                                       |     |        | add_ln242_82        | add | fabric    | 0       |
+|      add_ln242_83_fu_6930_p2                                       |     |        | add_ln242_83        | add | fabric    | 0       |
+|      add_ln242_85_fu_5180_p2                                       |     |        | add_ln242_85        | add | fabric    | 0       |
+|      add_ln242_86_fu_5186_p2                                       |     |        | add_ln242_86        | add | fabric    | 0       |
+|      add_ln242_87_fu_6952_p2                                       |     |        | add_ln242_87        | add | fabric    | 0       |
+|      delta_96_fu_5192_p2                                           |     |        | delta_96            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U279                                       | 1   | yes    | result_unscaled_96  | mul | auto_pipe | 1       |
+|      delta_97_fu_5206_p2                                           |     |        | delta_97            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U280                                       | 1   | yes    | result_unscaled_97  | mul | auto_pipe | 1       |
+|      delta_98_fu_5220_p2                                           |     |        | delta_98            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U281                                       | 1   | yes    | result_unscaled_98  | mul | auto_pipe | 1       |
+|      delta_99_fu_5234_p2                                           |     |        | delta_99            | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U282                                       | 1   | yes    | result_unscaled_99  | mul | auto_pipe | 1       |
+|      delta_100_fu_3392_p2                                          |     |        | delta_100           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U223                                       | 1   | yes    | result_unscaled_100 | mul | auto_pipe | 1       |
+|      delta_101_fu_5266_p2                                          |     |        | delta_101           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U283                                       | 1   | yes    | result_unscaled_101 | mul | auto_pipe | 1       |
+|      delta_102_fu_3407_p2                                          |     |        | delta_102           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U224                                       | 1   | yes    | result_unscaled_102 | mul | auto_pipe | 1       |
+|      delta_103_fu_3422_p2                                          |     |        | delta_103           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U225                                       | 1   | yes    | result_unscaled_103 | mul | auto_pipe | 1       |
+|      delta_104_fu_5316_p2                                          |     |        | delta_104           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U284                                       | 1   | yes    | result_unscaled_104 | mul | auto_pipe | 1       |
+|      delta_105_fu_5330_p2                                          |     |        | delta_105           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U285                                       | 1   | yes    | result_unscaled_105 | mul | auto_pipe | 1       |
+|      delta_106_fu_5344_p2                                          |     |        | delta_106           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U286                                       | 1   | yes    | result_unscaled_106 | mul | auto_pipe | 1       |
+|      delta_107_fu_5358_p2                                          |     |        | delta_107           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U287                                       | 1   | yes    | result_unscaled_107 | mul | auto_pipe | 1       |
+|      delta_108_fu_5372_p2                                          |     |        | delta_108           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U288                                       | 1   | yes    | result_unscaled_108 | mul | auto_pipe | 1       |
+|      delta_109_fu_5386_p2                                          |     |        | delta_109           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U289                                       | 1   | yes    | result_unscaled_109 | mul | auto_pipe | 1       |
+|      delta_110_fu_5400_p2                                          |     |        | delta_110           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U290                                       | 1   | yes    | result_unscaled_110 | mul | auto_pipe | 1       |
+|      delta_111_fu_3437_p2                                          |     |        | delta_111           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U226                                       | 1   | yes    | result_unscaled_111 | mul | auto_pipe | 1       |
+|      add_ln242_90_fu_7180_p2                                       |     |        | add_ln242_90        | add | fabric    | 0       |
+|      add_ln242_91_fu_7186_p2                                       |     |        | add_ln242_91        | add | fabric    | 0       |
+|      add_ln242_92_fu_7678_p2                                       |     |        | add_ln242_92        | add | fabric    | 0       |
+|      add_ln242_93_fu_7192_p2                                       |     |        | add_ln242_93        | add | fabric    | 0       |
+|      add_ln242_94_fu_7198_p2                                       |     |        | add_ln242_94        | add | fabric    | 0       |
+|      add_ln242_95_fu_7690_p2                                       |     |        | add_ln242_95        | add | fabric    | 0       |
+|      add_ln242_97_fu_7204_p2                                       |     |        | add_ln242_97        | add | fabric    | 0       |
+|      add_ln242_98_fu_7214_p2                                       |     |        | add_ln242_98        | add | fabric    | 0       |
+|      add_ln242_100_fu_5432_p2                                      |     |        | add_ln242_100       | add | fabric    | 0       |
+|      add_ln242_101_fu_5438_p2                                      |     |        | add_ln242_101       | add | fabric    | 0       |
+|      add_ln242_102_fu_7236_p2                                      |     |        | add_ln242_102       | add | fabric    | 0       |
+|      delta_112_fu_5444_p2                                          |     |        | delta_112           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U291                                       | 1   | yes    | result_unscaled_112 | mul | auto_pipe | 1       |
+|      delta_113_fu_5458_p2                                          |     |        | delta_113           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U292                                       | 1   | yes    | result_unscaled_113 | mul | auto_pipe | 1       |
+|      delta_114_fu_5472_p2                                          |     |        | delta_114           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U293                                       | 1   | yes    | result_unscaled_114 | mul | auto_pipe | 1       |
+|      delta_115_fu_5486_p2                                          |     |        | delta_115           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U294                                       | 1   | yes    | result_unscaled_115 | mul | auto_pipe | 1       |
+|      delta_116_fu_3452_p2                                          |     |        | delta_116           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U227                                       | 1   | yes    | result_unscaled_116 | mul | auto_pipe | 1       |
+|      delta_117_fu_5518_p2                                          |     |        | delta_117           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U295                                       | 1   | yes    | result_unscaled_117 | mul | auto_pipe | 1       |
+|      delta_118_fu_3467_p2                                          |     |        | delta_118           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U228                                       | 1   | yes    | result_unscaled_118 | mul | auto_pipe | 1       |
+|      delta_119_fu_3482_p2                                          |     |        | delta_119           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U229                                       | 1   | yes    | result_unscaled_119 | mul | auto_pipe | 1       |
+|      delta_120_fu_5568_p2                                          |     |        | delta_120           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U296                                       | 1   | yes    | result_unscaled_120 | mul | auto_pipe | 1       |
+|      delta_121_fu_5582_p2                                          |     |        | delta_121           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U297                                       | 1   | yes    | result_unscaled_121 | mul | auto_pipe | 1       |
+|      delta_122_fu_5596_p2                                          |     |        | delta_122           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U298                                       | 1   | yes    | result_unscaled_122 | mul | auto_pipe | 1       |
+|      delta_123_fu_5610_p2                                          |     |        | delta_123           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U299                                       | 1   | yes    | result_unscaled_123 | mul | auto_pipe | 1       |
+|      delta_124_fu_5624_p2                                          |     |        | delta_124           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U300                                       | 1   | yes    | result_unscaled_124 | mul | auto_pipe | 1       |
+|      delta_125_fu_5638_p2                                          |     |        | delta_125           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U301                                       | 1   | yes    | result_unscaled_125 | mul | auto_pipe | 1       |
+|      delta_126_fu_5652_p2                                          |     |        | delta_126           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U302                                       | 1   | yes    | result_unscaled_126 | mul | auto_pipe | 1       |
+|      delta_127_fu_3497_p2                                          |     |        | delta_127           | sub | fabric    | 0       |
+|      mul_17s_17s_34_2_1_U230                                       | 1   | yes    | result_unscaled_127 | mul | auto_pipe | 1       |
+|      add_ln242_105_fu_7464_p2                                      |     |        | add_ln242_105       | add | fabric    | 0       |
+|      add_ln242_106_fu_7470_p2                                      |     |        | add_ln242_106       | add | fabric    | 0       |
+|      add_ln242_107_fu_7713_p2                                      |     |        | add_ln242_107       | add | fabric    | 0       |
+|      add_ln242_108_fu_7476_p2                                      |     |        | add_ln242_108       | add | fabric    | 0       |
+|      add_ln242_109_fu_7482_p2                                      |     |        | add_ln242_109       | add | fabric    | 0       |
+|      add_ln242_110_fu_7725_p2                                      |     |        | add_ln242_110       | add | fabric    | 0       |
+|      add_ln242_112_fu_7488_p2                                      |     |        | add_ln242_112       | add | fabric    | 0       |
+|      add_ln242_113_fu_7498_p2                                      |     |        | add_ln242_113       | add | fabric    | 0       |
+|      add_ln242_115_fu_5684_p2                                      |     |        | add_ln242_115       | add | fabric    | 0       |
+|      add_ln242_116_fu_5690_p2                                      |     |        | add_ln242_116       | add | fabric    | 0       |
+|      add_ln242_117_fu_7520_p2                                      |     |        | add_ln242_117       | add | fabric    | 0       |
+|      p_ZL12partial_sums_0_d0                                       |     |        | add_ln268           | add | fabric    | 0       |
+|      p_ZL12partial_sums_1_d0                                       |     |        | add_ln268_1         | add | fabric    | 0       |
+|      p_ZL12partial_sums_2_d0                                       |     |        | add_ln268_2         | add | fabric    | 0       |
+|      p_ZL12partial_sums_3_d0                                       |     |        | add_ln268_3         | add | fabric    | 0       |
+|      p_ZL12partial_sums_4_d0                                       |     |        | add_ln268_4         | add | fabric    | 0       |
+|      p_ZL12partial_sums_5_d0                                       |     |        | add_ln268_5         | add | fabric    | 0       |
+|      p_ZL12partial_sums_6_d0                                       |     |        | add_ln268_6         | add | fabric    | 0       |
+|      p_ZL12partial_sums_7_d0                                       |     |        | add_ln268_7         | add | fabric    | 0       |
+|      p_ZL12partial_sums_8_d0                                       |     |        | add_ln268_8         | add | fabric    | 0       |
+|      p_ZL12partial_sums_9_d0                                       |     |        | add_ln268_9         | add | fabric    | 0       |
+|      p_ZL12partial_sums_10_d0                                      |     |        | add_ln268_10        | add | fabric    | 0       |
+|      p_ZL12partial_sums_11_d0                                      |     |        | add_ln268_11        | add | fabric    | 0       |
+|      p_ZL12partial_sums_12_d0                                      |     |        | add_ln268_12        | add | fabric    | 0       |
+|      p_ZL12partial_sums_13_d0                                      |     |        | add_ln268_13        | add | fabric    | 0       |
+|      p_ZL12partial_sums_14_d0                                      |     |        | add_ln268_14        | add | fabric    | 0       |
+|      p_ZL12partial_sums_15_d0                                      |     |        | add_ln268_15        | add | fabric    | 0       |
+|      partial_counts_d0                                             |     |        | add_ln275           | add | fabric    | 0       |
+|      partial_distortion_d0                                         |     |        | add_ln276           | add | fabric    | 0       |
+|  + lloyds_algorithm_top_Pipeline_VITIS_LOOP_310_1_VITIS_LOOP_323_3 | 0   |        |                     |     |           |         |
+|    add_ln310_fu_728_p2                                             |     |        | add_ln310           | add | fabric    | 0       |
+|    add_ln310_1_fu_760_p2                                           |     |        | add_ln310_1         | add | fabric    | 0       |
+|    add_ln323_fu_806_p2                                             |     |        | add_ln323           | add | fabric    | 0       |
++--------------------------------------------------------------------+-----+--------+---------------------+-----+-----------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++---------------------------+----------------+------------------+------+------+--------+-----------------------+------+---------+------------------+
+| Name                      | Usage          | Type             | BRAM | URAM | Pragma | Variable              | Impl | Latency | Bitwidth, Depth, |
+|                           |                |                  |      |      |        |                       |      |         | Banks            |
++---------------------------+----------------+------------------+------+------+--------+-----------------------+------+---------+------------------+
+| + lloyds_algorithm_top    |                |                  | 96   | 0    |        |                       |      |         |                  |
+|   control_s_axi_U         | interface      | s_axilite        |      |      |        |                       |      |         |                  |
+|   gmem0_m_axi_U           | interface      | m_axi            | 30   |      |        |                       |      |         |                  |
+|   output_U                | ram_1p array   |                  | 8    |      |        | output                | auto | 1       | 256, 8, 1        |
+|   distortion_U            | ram_1p array   |                  |      |      |        | distortion            | auto | 1       | 32, 8, 1         |
+|   resident_points_U       | ram_1p         |                  | 29   |      | pragma | resident_points       | bram | 1       | 256, 2048, 1     |
+|   partial_counts_U        | ram_s2p        |                  |      |      |        | partial_counts        | auto | 1       | 32, 8, 1         |
+|   partial_distortion_U    | ram_s2p        |                  |      |      |        | partial_distortion    | auto | 1       | 32, 8, 1         |
+|   p_ZL12partial_sums_0_U  | ram_s2p        |                  |      |      |        | p_ZL12partial_sums_0  | auto | 1       | 32, 8, 1         |
+|   p_ZL12partial_sums_1_U  | ram_s2p        |                  |      |      |        | p_ZL12partial_sums_1  | auto | 1       | 32, 8, 1         |
+|   p_ZL12partial_sums_2_U  | ram_s2p        |                  |      |      |        | p_ZL12partial_sums_2  | auto | 1       | 32, 8, 1         |
+|   p_ZL12partial_sums_3_U  | ram_s2p        |                  |      |      |        | p_ZL12partial_sums_3  | auto | 1       | 32, 8, 1         |
+|   p_ZL12partial_sums_4_U  | ram_s2p        |                  |      |      |        | p_ZL12partial_sums_4  | auto | 1       | 32, 8, 1         |
+|   p_ZL12partial_sums_5_U  | ram_s2p        |                  |      |      |        | p_ZL12partial_sums_5  | auto | 1       | 32, 8, 1         |
+|   p_ZL12partial_sums_6_U  | ram_s2p        |                  |      |      |        | p_ZL12partial_sums_6  | auto | 1       | 32, 8, 1         |
+|   p_ZL12partial_sums_7_U  | ram_s2p        |                  |      |      |        | p_ZL12partial_sums_7  | auto | 1       | 32, 8, 1         |
+|   p_ZL12partial_sums_8_U  | ram_s2p        |                  |      |      |        | p_ZL12partial_sums_8  | auto | 1       | 32, 8, 1         |
+|   p_ZL12partial_sums_9_U  | ram_s2p        |                  |      |      |        | p_ZL12partial_sums_9  | auto | 1       | 32, 8, 1         |
+|   p_ZL12partial_sums_10_U | ram_s2p        |                  |      |      |        | p_ZL12partial_sums_10 | auto | 1       | 32, 8, 1         |
+|   p_ZL12partial_sums_11_U | ram_s2p        |                  |      |      |        | p_ZL12partial_sums_11 | auto | 1       | 32, 8, 1         |
+|   p_ZL12partial_sums_12_U | ram_s2p        |                  |      |      |        | p_ZL12partial_sums_12 | auto | 1       | 32, 8, 1         |
+|   p_ZL12partial_sums_13_U | ram_s2p        |                  |      |      |        | p_ZL12partial_sums_13 | auto | 1       | 32, 8, 1         |
+|   p_ZL12partial_sums_14_U | ram_s2p        |                  |      |      |        | p_ZL12partial_sums_14 | auto | 1       | 32, 8, 1         |
+|   p_ZL12partial_sums_15_U | ram_s2p        |                  |      |      |        | p_ZL12partial_sums_15 | auto | 1       | 32, 8, 1         |
+|  + process_iteration      |                |                  | 29   | 0    |        |                       |      |         |                  |
+|    k_c_U                  | fifo channel   | scalar prop      |      |      |        | k_c                   | srl  | 0       | 32, 3, 1         |
+|    channel_U              | ram_1p channel | stream_of_blocks | 29   |      |        | channel               | auto | 1       | 256, 1024, 2     |
+|    total_c_U              | fifo channel   | scalar prop      |      |      |        | total_c               | srl  | 0       | 14, 2, 1         |
++---------------------------+----------------+------------------+------+------+--------+-----------------------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Pragmas with Warnings
++----------+-------------------------------------+----------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------+
+| Type     | Options                             | Location                                                                                                 | Messages                                                                                      |
++----------+-------------------------------------+----------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------+
+| resource | variable=result_unscaled core=MulnS | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:130 in fi_mul, result_unscaled         | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                    |
+|          |                                     |                                                                                                          | Impl=auto_pipe in bind_op is deprecated. Consider using a different operation implementation. |
+| resource | variable=tmp core=AddSubnS          | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:228 in compute_dimension_distance, tmp | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                    |
++----------+-------------------------------------+----------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------+
+
+* Valid Pragma Syntax
++----------------------+-------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------+
+| Type                 | Options                                                     | Location                                                                                                         |
++----------------------+-------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------+
+| inline               | off                                                         | ../../experiments/clock_buffer_grid/src/lloyds_algorithm.h:84 in reg                                             |
+| latency              | min=1 max=1                                                 | ../../experiments/clock_buffer_grid/src/lloyds_algorithm.h:85 in reg                                             |
+| inline               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:83 in compute_dimension_distance                |
+| pipeline             | II=1                                                        | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:88 in compute_dimension_distance                |
+| array_partition      | variable=terms complete                                     | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:90 in compute_dimension_distance, terms         |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:92 in compute_dimension_distance                |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:99 in compute_dimension_distance                |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:101 in compute_dimension_distance               |
+| inline               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:119 in compare_centroids                        |
+| array_partition      | variable=distances complete                                 | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:124 in compare_centroids, distances             |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:126 in compare_centroids                        |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:133 in compare_centroids                        |
+| inline               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:150 in accumulate_point_partials                |
+| pipeline             | II=1                                                        | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:152 in accumulate_point_partials                |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:154 in accumulate_point_partials                |
+| inline               | off                                                         | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:169 in load_point_batch                         |
+| pipeline             | II=1                                                        | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:171 in load_point_batch                         |
+| loop_tripcount       | min=1 max=1024                                              | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:172 in load_point_batch                         |
+| inline               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:191 in process_point_group                      |
+| array_partition      | variable=points complete dim=0                              | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:196 in process_point_group, points              |
+| array_partition      | variable=winner complete                                    | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:197 in process_point_group, winner              |
+| array_partition      | variable=best complete                                      | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:198 in process_point_group, best                |
+| array_partition      | variable=valid complete                                     | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:199 in process_point_group, valid               |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:201 in process_point_group                      |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:207 in process_point_group                      |
+| unroll               | factor=1                                                    | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:215 in process_point_group                      |
+| array_partition      | variable=distances complete dim=0                           | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:217 in process_point_group, distances           |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:219 in process_point_group                      |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:221 in process_point_group                      |
+| pipeline             | II=1                                                        | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:226 in process_point_group                      |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:228 in process_point_group                      |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:230 in process_point_group                      |
+| array_partition      | variable=terms complete                                     | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:232 in process_point_group, terms               |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:234 in process_point_group                      |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:239 in process_point_group                      |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:241 in process_point_group                      |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:251 in process_point_group                      |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:253 in process_point_group                      |
+| pipeline             | II=1                                                        | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:263 in process_point_group                      |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:265 in process_point_group                      |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:267 in process_point_group                      |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:273 in process_point_group                      |
+| inline               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:284 in reset_partials                           |
+| pipeline             | II=1                                                        | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:287 in reset_partials                           |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:289 in reset_partials                           |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:294 in reset_partials                           |
+| inline               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:309 in update_centres                           |
+| pipeline             | off                                                         | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:311 in update_centres                           |
+| loop_tripcount       | min=1 max=8                                                 | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:312 in update_centres                           |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:316 in update_centres                           |
+| pipeline             | II=1                                                        | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:324 in update_centres                           |
+| unroll               | factor=1                                                    | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:325 in update_centres                           |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:328 in update_centres                           |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:334 in update_centres                           |
+| inline               | off                                                         | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:344 in compute_batch                            |
+| loop_tripcount       | min=1 max=(1024 +1 -1)/1                                    | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:346 in compute_batch                            |
+| inline               | off                                                         | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:352 in produce_batches                          |
+| loop_tripcount       | min=1 max=(8192 +1024 -1)/1024                              | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:354 in produce_batches                          |
+| pipeline             | II=1                                                        | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:360 in produce_batches                          |
+| loop_tripcount       | min=1 max=1024                                              | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:361 in produce_batches                          |
+| inline               | off                                                         | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:370 in consume_batches                          |
+| loop_tripcount       | min=1 max=(8192 +1024 -1)/1024                              | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:372 in consume_batches                          |
+| inline               | off                                                         | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:379 in process_iteration                        |
+| dataflow             |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:380 in process_iteration                        |
+| interface            | m_axi port=data offset=slave bundle=gmem0 depth=8192        | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:397 in lloyds_algorithm_top, data               |
+| interface            | m_axi port=cntr_pos_init offset=slave bundle=gmem0 depth=8  | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:398 in lloyds_algorithm_top, cntr_pos_init      |
+| interface            | m_axi port=distortion_out offset=slave bundle=gmem0 depth=8 | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:399 in lloyds_algorithm_top, distortion_out     |
+| interface            | m_axi port=clusters_out offset=slave bundle=gmem0 depth=8   | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:400 in lloyds_algorithm_top, clusters_out       |
+| interface            | s_axilite port=data bundle=control                          | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:403 in lloyds_algorithm_top, data               |
+| interface            | s_axilite port=cntr_pos_init bundle=control                 | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:404 in lloyds_algorithm_top, cntr_pos_init      |
+| interface            | s_axilite port=distortion_out bundle=control                | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:405 in lloyds_algorithm_top, distortion_out     |
+| interface            | s_axilite port=clusters_out bundle=control                  | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:406 in lloyds_algorithm_top, clusters_out       |
+| interface            | s_axilite port=n bundle=control                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:407 in lloyds_algorithm_top, n                  |
+| interface            | s_axilite port=k bundle=control                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:408 in lloyds_algorithm_top, k                  |
+| interface            | s_axilite port=return bundle=control                        | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:409 in lloyds_algorithm_top, return             |
+| array_partition      | variable=centers complete dim=1                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:415 in lloyds_algorithm_top, centers            |
+| array_partition      | variable=centers cyclic factor=8 dim=2                      | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:416 in lloyds_algorithm_top, centers            |
+| array_partition      | variable=centers cyclic factor=16 dim=3                     | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:417 in lloyds_algorithm_top, centers            |
+| array_partition      | variable=partial_sums complete dim=1                        | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:420 in lloyds_algorithm_top, partial_sums       |
+| array_partition      | variable=partial_sums cyclic factor=16 dim=3                | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:421 in lloyds_algorithm_top, partial_sums       |
+| array_partition      | variable=partial_counts complete dim=1                      | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:422 in lloyds_algorithm_top, partial_counts     |
+| array_partition      | variable=partial_distortion complete dim=1                  | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:423 in lloyds_algorithm_top, partial_distortion |
+| loop_tripcount       | min=1 max=8                                                 | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:427 in lloyds_algorithm_top                     |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:432 in lloyds_algorithm_top                     |
+| bind_storage         | variable=resident_points type=ram_1p impl=bram              | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:437 in lloyds_algorithm_top, resident_points    |
+| pipeline             | II=1                                                        | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:440 in lloyds_algorithm_top                     |
+| loop_tripcount       | min=1 max=RESIDENT                                          | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:441 in lloyds_algorithm_top                     |
+| loop_tripcount       | min=1 max=8                                                 | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_top.cpp:459 in lloyds_algorithm_top                     |
+| function_instantiate | variable=idx                                                | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:51 in set_coord_type_vector_item, idx          |
+| function_instantiate | variable=idx                                                | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:58 in set_coord_type_vector_ext_item, idx      |
+| function_instantiate | variable=idx                                                | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:65 in get_coord_type_vector_item, idx          |
+| function_instantiate | variable=idx                                                | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:73 in get_coord_type_vector_ext_item, idx      |
+| inline               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:85 in conv_long_to_short                       |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:88 in conv_long_to_short                       |
+| inline               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:98 in conv_short_to_long                       |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:101 in conv_short_to_long                      |
+| inline               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:111 in saturate_mul_input                      |
+| inline               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:124 in fi_mul                                  |
+| inline               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:142 in tree_adder                              |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:146 in tree_adder                              |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:148 in tree_adder                              |
+| inline               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:159 in tree_cs                                 |
+| inline               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:214 in compute_dimension_distance              |
+| unroll               |                                                             | ../../experiments/clock_buffer_grid/src/lloyds_algorithm_util.cpp:221 in compute_dimension_distance              |
++----------------------+-------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------+
+
+

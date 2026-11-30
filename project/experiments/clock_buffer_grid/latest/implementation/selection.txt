@@ -1,0 +1,1 @@
+2 8 16 2048 300 1 alternating_cluster_state

@@ -1,0 +1,5 @@
+SUMMARY mode 0: n=10 median 108.004 ms (2.4272 GB/s), best 107.913 ms, max 108.120 ms
+SUMMARY mode 1: n=10 median 107.952 ms (2.4283 GB/s), best 107.917 ms, max 108.467 ms
+SUMMARY mode 2: n=10 median 98.736 ms (2.6550 GB/s), best 98.682 ms, max 102.431 ms
+Warm-up checksum mismatches (untimed, excluded): 1 (mode 0 warm-up returned 0; host v1)
+Timed runs: 30/30 checksums correct (summary regenerated on Mac from run.log; run_board.sh v1 aborted on the warm-up mismatch)
