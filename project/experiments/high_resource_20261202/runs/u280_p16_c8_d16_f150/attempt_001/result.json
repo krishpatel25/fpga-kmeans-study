@@ -1,0 +1,14 @@
+{
+  "case": "u280_p16_c8_d16_f150",
+  "device": "u280",
+  "P": "16",
+  "C": "8",
+  "D": "16",
+  "MHz": "150",
+  "part": "xcu280-fsvh2892-2L-e",
+  "buffer": 1024,
+  "source_manifest_sha256": "a2d404fbb539de88b9bf60f0e64763a6f29862a15adeaabfb5c265c08da6cc72",
+  "attempt": "attempt_001",
+  "exit_code": 124,
+  "status": "timeout"
+}

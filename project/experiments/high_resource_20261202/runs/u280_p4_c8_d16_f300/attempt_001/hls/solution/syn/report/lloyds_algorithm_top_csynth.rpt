@@ -1,0 +1,1649 @@
+
+
+================================================================
+== Vitis HLS Report for 'lloyds_algorithm_top'
+================================================================
+* Date:           Wed Dec  2 18:52:28 2026
+
+* Version:        2023.2 (Build 4023990 on Oct 11 2023)
+* Project:        hls
+* Solution:       solution (Vitis Kernel Flow Target)
+* Product family: virtexuplusHBM
+* Target device:  xcu280-fsvh2892-2L-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  2.787 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+-----------+-----+---------+---------+
+    |  Latency (cycles) |  Latency (absolute)  |    Interval   | Pipeline|
+    |   min   |   max   |    min   |    max    | min |   max   |   Type  |
+    +---------+---------+----------+-----------+-----+---------+---------+
+    |        2|  9136172|  6.666 ns|  30.451 ms|    3|  9136173|       no|
+    +---------+---------+----------+-----------+-----+---------+---------+
+
+    + Detail: 
+        * Instance: 
+        +-----------------------------------------------------------------------------+-----------------------------------------------------------------+---------+---------+----------+-----------+-----+------+----------+
+        |                                                                             |                                                                 |  Latency (cycles) |  Latency (absolute)  |  Interval  | Pipeline |
+        |                                   Instance                                  |                              Module                             |   min   |   max   |    min   |    max    | min |  max |   Type   |
+        +-----------------------------------------------------------------------------+-----------------------------------------------------------------+---------+---------+----------+-----------+-----+------+----------+
+        |grp_lloyds_algorithm_top_Pipeline_VITIS_LOOP_414_1_fu_1334                   |lloyds_algorithm_top_Pipeline_VITIS_LOOP_414_1                   |       74|       81|  0.247 us|   0.270 us|   74|    81|        no|
+        |grp_lloyds_algorithm_top_Pipeline_VITIS_LOOP_282_1_VITIS_LOOP_283_2_fu_2367  |lloyds_algorithm_top_Pipeline_VITIS_LOOP_282_1_VITIS_LOOP_283_2  |      130|      130|  0.433 us|   0.433 us|  130|   130|        no|
+        |grp_lloyds_algorithm_top_Pipeline_VITIS_LOOP_439_5_fu_2515                   |lloyds_algorithm_top_Pipeline_VITIS_LOOP_439_5                   |       73|       87|  0.243 us|   0.290 us|   73|    87|        no|
+        |grp_process_iteration_fu_2526                                                |process_iteration                                                |      101|     8833|  0.337 us|  29.440 us|   83|  8834|  dataflow|
+        |grp_lloyds_algorithm_top_Pipeline_VITIS_LOOP_307_1_VITIS_LOOP_320_3_fu_3703  |lloyds_algorithm_top_Pipeline_VITIS_LOOP_307_1_VITIS_LOOP_320_3  |       55|      167|  0.183 us|   0.557 us|   55|   167|        no|
+        +-----------------------------------------------------------------------------+-----------------------------------------------------------------+---------+---------+----------+-----------+-----+------+----------+
+
+        * Loop: 
+        +--------------------+---------+---------+------------+-----------+-----------+------+----------+
+        |                    |  Latency (cycles) |  Iteration |  Initiation Interval  | Trip |          |
+        |      Loop Name     |   min   |   max   |   Latency  |  achieved |   target  | Count| Pipelined|
+        +--------------------+---------+---------+------------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_431_4  |   292000|  9136000|  292 ~ 9136|          -|          -|  1000|        no|
+        +--------------------+---------+---------+------------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++---------------------+---------+------+---------+---------+-----+
+|         Name        | BRAM_18K|  DSP |    FF   |   LUT   | URAM|
++---------------------+---------+------+---------+---------+-----+
+|DSP                  |        -|     -|        -|        -|    -|
+|Expression           |        -|     -|        0|      139|    -|
+|FIFO                 |        -|     -|        -|        -|    -|
+|Instance             |       46|   512|    71283|    53272|    0|
+|Memory               |        0|     -|     2592|     2666|    0|
+|Multiplexer          |        -|     -|        -|     9738|    -|
+|Register             |        -|     -|     8520|        -|    -|
++---------------------+---------+------+---------+---------+-----+
+|Total                |       46|   512|    82395|    65815|    0|
++---------------------+---------+------+---------+---------+-----+
+|Available SLR        |     1344|  3008|   869120|   434560|  320|
++---------------------+---------+------+---------+---------+-----+
+|Utilization SLR (%)  |        3|    17|        9|       15|    0|
++---------------------+---------+------+---------+---------+-----+
+|Available            |     4032|  9024|  2607360|  1303680|  960|
++---------------------+---------+------+---------+---------+-----+
+|Utilization (%)      |        1|     5|        3|        5|    0|
++---------------------+---------+------+---------+---------+-----+
+
++ Detail: 
+    * Instance: 
+    +-----------------------------------------------------------------------------+-----------------------------------------------------------------+---------+-----+-------+-------+-----+
+    |                                   Instance                                  |                              Module                             | BRAM_18K| DSP |   FF  |  LUT  | URAM|
+    +-----------------------------------------------------------------------------+-----------------------------------------------------------------+---------+-----+-------+-------+-----+
+    |control_s_axi_U                                                              |control_s_axi                                                    |        0|    0|    392|    680|    0|
+    |gmem0_m_axi_U                                                                |gmem0_m_axi                                                      |       16|    0|   1963|   1644|    0|
+    |grp_lloyds_algorithm_top_Pipeline_VITIS_LOOP_282_1_VITIS_LOOP_283_2_fu_2367  |lloyds_algorithm_top_Pipeline_VITIS_LOOP_282_1_VITIS_LOOP_283_2  |        0|    0|     45|    164|    0|
+    |grp_lloyds_algorithm_top_Pipeline_VITIS_LOOP_307_1_VITIS_LOOP_320_3_fu_3703  |lloyds_algorithm_top_Pipeline_VITIS_LOOP_307_1_VITIS_LOOP_320_3  |        0|    0|   4000|   5909|    0|
+    |grp_lloyds_algorithm_top_Pipeline_VITIS_LOOP_414_1_fu_1334                   |lloyds_algorithm_top_Pipeline_VITIS_LOOP_414_1                   |        0|    0|    275|    185|    0|
+    |grp_lloyds_algorithm_top_Pipeline_VITIS_LOOP_439_5_fu_2515                   |lloyds_algorithm_top_Pipeline_VITIS_LOOP_439_5                   |        0|    0|    748|   1350|    0|
+    |grp_process_iteration_fu_2526                                                |process_iteration                                                |       30|  512|  63860|  43340|    0|
+    +-----------------------------------------------------------------------------+-----------------------------------------------------------------+---------+-----+-------+-------+-----+
+    |Total                                                                        |                                                                 |       46|  512|  71283|  53272|    0|
+    +-----------------------------------------------------------------------------+-----------------------------------------------------------------+---------+-----+-------+-------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    +------------------------------+--------------------------------------+---------+-----+-----+-----+------+-----+------+-------------+
+    |            Memory            |                Module                | BRAM_18K|  FF | LUT | URAM| Words| Bits| Banks| W*Bits*Banks|
+    +------------------------------+--------------------------------------+---------+-----+-----+-----+------+-----+------+-------------+
+    |distortion_U                  |distortion_RAM_AUTO_1R1W              |        0|   32|   33|    0|     8|   32|     1|          256|
+    |output_U                      |output_RAM_AUTO_1R1W                  |        0|  256|  257|    0|     8|  256|     1|         2048|
+    |p_ZL14partial_counts_0_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL14partial_counts_1_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL14partial_counts_2_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL14partial_counts_3_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL18partial_distortion_0_U  |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL18partial_distortion_1_U  |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL18partial_distortion_2_U  |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL18partial_distortion_3_U  |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_0_0_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_1_0_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_2_0_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_3_0_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_0_1_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_1_1_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_2_1_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_3_1_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_0_2_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_1_2_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_2_2_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_3_2_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_0_3_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_1_3_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_2_3_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_3_3_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_0_4_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_1_4_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_2_4_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_3_4_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_0_5_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_1_5_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_2_5_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_3_5_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_0_6_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_1_6_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_2_6_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_3_6_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_0_7_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_1_7_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_2_7_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_3_7_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_0_8_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_1_8_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_2_8_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_3_8_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_0_9_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_1_9_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_2_9_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_3_9_U      |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_0_10_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_1_10_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_2_10_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_3_10_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_0_11_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_1_11_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_2_11_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_3_11_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_0_12_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_1_12_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_2_12_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_3_12_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_0_13_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_1_13_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_2_13_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_3_13_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_0_14_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_1_14_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_2_14_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_3_14_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_0_15_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_1_15_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_2_15_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    |p_ZL12partial_sums_3_15_U     |p_ZL14partial_counts_0_RAM_AUTO_1R1W  |        0|   32|   33|    0|     8|   32|     1|          256|
+    +------------------------------+--------------------------------------+---------+-----+-----+-----+------+-----+------+-------------+
+    |Total                         |                                      |        0| 2592| 2666|    0|   592| 2592|    74|        20736|
+    +------------------------------+--------------------------------------+---------+-----+-----+-----+------+-----+------+-------------+
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +------------------------------------------------+----------+----+---+----+------------+------------+
+    |                  Variable Name                 | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +------------------------------------------------+----------+----+---+----+------------+------------+
+    |add_fu_4935_p2                                  |         +|   0|  0|  21|          14|           1|
+    |add_ln414_fu_4924_p2                            |         +|   0|  0|  12|           4|           1|
+    |iter_2_fu_4956_p2                               |         +|   0|  0|  17|          10|           1|
+    |ap_block_state10_on_subcall_done                |       and|   0|  0|   2|           1|           1|
+    |icmp_ln412_1_fu_4912_p2                         |      icmp|   0|  0|  36|          29|           1|
+    |icmp_ln412_fu_4896_p2                           |      icmp|   0|  0|  26|          19|           1|
+    |icmp_ln431_fu_4950_p2                           |      icmp|   0|  0|  17|          10|           6|
+    |ap_block_state1                                 |        or|   0|  0|   2|           1|           1|
+    |ap_sync_grp_process_iteration_fu_2526_ap_done   |        or|   0|  0|   2|           1|           1|
+    |ap_sync_grp_process_iteration_fu_2526_ap_ready  |        or|   0|  0|   2|           1|           1|
+    |or_ln412_fu_4918_p2                             |        or|   0|  0|   2|           1|           1|
+    +------------------------------------------------+----------+----+---+----+------------+------------+
+    |Total                                           |          |   0|  0| 139|          91|          16|
+    +------------------------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------------------+----+-----------+-----+-----------+
+    |                 Name                | LUT| Input Size| Bits| Total Bits|
+    +-------------------------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm                            |  59|         11|    1|         11|
+    |ap_done                              |   9|          2|    1|          2|
+    |distortion_address0                  |  14|          3|    3|          9|
+    |distortion_ce0                       |  14|          3|    1|          3|
+    |distortion_we0                       |   9|          2|    1|          2|
+    |gmem0_ARADDR                         |  14|          3|   64|        192|
+    |gmem0_ARLEN                          |  14|          3|   32|         96|
+    |gmem0_ARVALID                        |  14|          3|    1|          3|
+    |gmem0_AWVALID                        |   9|          2|    1|          2|
+    |gmem0_BREADY                         |   9|          2|    1|          2|
+    |gmem0_RREADY                         |  14|          3|    1|          3|
+    |gmem0_WVALID                         |   9|          2|    1|          2|
+    |iter_fu_1294                         |   9|          2|   10|         20|
+    |output_address0                      |  14|          3|    3|          9|
+    |output_ce0                           |  14|          3|    1|          3|
+    |output_we0                           |   9|          2|    1|          2|
+    |p_ZL12partial_sums_0_0_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_0_0_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_0_0_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_0_0_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_0_10_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_0_10_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_0_10_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_0_10_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_0_11_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_0_11_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_0_11_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_0_11_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_0_12_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_0_12_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_0_12_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_0_12_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_0_13_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_0_13_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_0_13_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_0_13_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_0_14_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_0_14_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_0_14_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_0_14_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_0_15_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_0_15_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_0_15_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_0_15_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_0_1_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_0_1_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_0_1_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_0_1_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_0_2_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_0_2_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_0_2_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_0_2_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_0_3_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_0_3_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_0_3_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_0_3_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_0_4_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_0_4_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_0_4_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_0_4_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_0_5_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_0_5_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_0_5_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_0_5_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_0_6_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_0_6_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_0_6_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_0_6_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_0_7_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_0_7_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_0_7_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_0_7_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_0_8_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_0_8_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_0_8_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_0_8_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_0_9_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_0_9_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_0_9_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_0_9_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_1_0_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_1_0_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_1_0_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_1_0_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_1_10_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_1_10_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_1_10_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_1_10_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_1_11_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_1_11_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_1_11_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_1_11_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_1_12_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_1_12_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_1_12_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_1_12_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_1_13_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_1_13_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_1_13_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_1_13_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_1_14_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_1_14_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_1_14_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_1_14_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_1_15_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_1_15_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_1_15_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_1_15_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_1_1_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_1_1_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_1_1_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_1_1_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_1_2_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_1_2_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_1_2_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_1_2_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_1_3_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_1_3_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_1_3_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_1_3_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_1_4_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_1_4_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_1_4_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_1_4_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_1_5_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_1_5_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_1_5_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_1_5_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_1_6_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_1_6_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_1_6_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_1_6_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_1_7_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_1_7_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_1_7_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_1_7_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_1_8_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_1_8_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_1_8_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_1_8_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_1_9_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_1_9_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_1_9_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_1_9_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_2_0_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_2_0_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_2_0_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_2_0_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_2_10_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_2_10_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_2_10_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_2_10_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_2_11_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_2_11_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_2_11_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_2_11_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_2_12_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_2_12_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_2_12_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_2_12_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_2_13_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_2_13_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_2_13_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_2_13_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_2_14_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_2_14_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_2_14_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_2_14_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_2_15_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_2_15_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_2_15_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_2_15_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_2_1_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_2_1_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_2_1_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_2_1_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_2_2_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_2_2_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_2_2_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_2_2_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_2_3_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_2_3_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_2_3_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_2_3_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_2_4_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_2_4_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_2_4_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_2_4_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_2_5_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_2_5_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_2_5_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_2_5_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_2_6_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_2_6_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_2_6_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_2_6_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_2_7_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_2_7_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_2_7_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_2_7_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_2_8_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_2_8_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_2_8_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_2_8_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_2_9_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_2_9_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_2_9_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_2_9_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_3_0_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_3_0_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_3_0_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_3_0_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_3_10_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_3_10_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_3_10_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_3_10_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_3_11_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_3_11_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_3_11_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_3_11_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_3_12_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_3_12_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_3_12_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_3_12_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_3_13_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_3_13_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_3_13_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_3_13_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_3_14_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_3_14_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_3_14_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_3_14_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_3_15_address0     |  20|          4|    3|         12|
+    |p_ZL12partial_sums_3_15_ce0          |  20|          4|    1|          4|
+    |p_ZL12partial_sums_3_15_d0           |  14|          3|   32|         96|
+    |p_ZL12partial_sums_3_15_we0          |  14|          3|    1|          3|
+    |p_ZL12partial_sums_3_1_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_3_1_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_3_1_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_3_1_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_3_2_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_3_2_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_3_2_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_3_2_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_3_3_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_3_3_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_3_3_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_3_3_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_3_4_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_3_4_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_3_4_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_3_4_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_3_5_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_3_5_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_3_5_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_3_5_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_3_6_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_3_6_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_3_6_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_3_6_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_3_7_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_3_7_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_3_7_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_3_7_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_3_8_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_3_8_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_3_8_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_3_8_we0           |  14|          3|    1|          3|
+    |p_ZL12partial_sums_3_9_address0      |  20|          4|    3|         12|
+    |p_ZL12partial_sums_3_9_ce0           |  20|          4|    1|          4|
+    |p_ZL12partial_sums_3_9_d0            |  14|          3|   32|         96|
+    |p_ZL12partial_sums_3_9_we0           |  14|          3|    1|          3|
+    |p_ZL14partial_counts_0_address0      |  20|          4|    3|         12|
+    |p_ZL14partial_counts_0_ce0           |  20|          4|    1|          4|
+    |p_ZL14partial_counts_0_d0            |  14|          3|   32|         96|
+    |p_ZL14partial_counts_0_we0           |  14|          3|    1|          3|
+    |p_ZL14partial_counts_1_address0      |  20|          4|    3|         12|
+    |p_ZL14partial_counts_1_ce0           |  20|          4|    1|          4|
+    |p_ZL14partial_counts_1_d0            |  14|          3|   32|         96|
+    |p_ZL14partial_counts_1_we0           |  14|          3|    1|          3|
+    |p_ZL14partial_counts_2_address0      |  20|          4|    3|         12|
+    |p_ZL14partial_counts_2_ce0           |  20|          4|    1|          4|
+    |p_ZL14partial_counts_2_d0            |  14|          3|   32|         96|
+    |p_ZL14partial_counts_2_we0           |  14|          3|    1|          3|
+    |p_ZL14partial_counts_3_address0      |  20|          4|    3|         12|
+    |p_ZL14partial_counts_3_ce0           |  20|          4|    1|          4|
+    |p_ZL14partial_counts_3_d0            |  14|          3|   32|         96|
+    |p_ZL14partial_counts_3_we0           |  14|          3|    1|          3|
+    |p_ZL18partial_distortion_0_address0  |  20|          4|    3|         12|
+    |p_ZL18partial_distortion_0_ce0       |  20|          4|    1|          4|
+    |p_ZL18partial_distortion_0_d0        |  14|          3|   32|         96|
+    |p_ZL18partial_distortion_0_we0       |  14|          3|    1|          3|
+    |p_ZL18partial_distortion_1_address0  |  20|          4|    3|         12|
+    |p_ZL18partial_distortion_1_ce0       |  20|          4|    1|          4|
+    |p_ZL18partial_distortion_1_d0        |  14|          3|   32|         96|
+    |p_ZL18partial_distortion_1_we0       |  14|          3|    1|          3|
+    |p_ZL18partial_distortion_2_address0  |  20|          4|    3|         12|
+    |p_ZL18partial_distortion_2_ce0       |  20|          4|    1|          4|
+    |p_ZL18partial_distortion_2_d0        |  14|          3|   32|         96|
+    |p_ZL18partial_distortion_2_we0       |  14|          3|    1|          3|
+    |p_ZL18partial_distortion_3_address0  |  20|          4|    3|         12|
+    |p_ZL18partial_distortion_3_ce0       |  20|          4|    1|          4|
+    |p_ZL18partial_distortion_3_d0        |  14|          3|   32|         96|
+    |p_ZL18partial_distortion_3_we0       |  14|          3|    1|          3|
+    |p_ZL7centers_0_0_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_0_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_0_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_0_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_0_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_0_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_0_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_0_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_0_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_0_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_0_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_0_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_0_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_0_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_0_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_0_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_1_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_1_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_1_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_1_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_1_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_1_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_1_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_1_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_1_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_1_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_1_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_1_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_1_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_1_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_1_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_1_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_2_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_2_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_2_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_2_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_2_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_2_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_2_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_2_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_2_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_2_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_2_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_2_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_2_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_2_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_2_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_2_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_3_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_3_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_3_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_3_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_3_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_3_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_3_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_3_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_3_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_3_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_3_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_3_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_3_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_3_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_3_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_3_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_4_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_4_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_4_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_4_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_4_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_4_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_4_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_4_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_4_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_4_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_4_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_4_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_4_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_4_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_4_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_4_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_5_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_5_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_5_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_5_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_5_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_5_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_5_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_5_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_5_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_5_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_5_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_5_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_5_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_5_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_5_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_5_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_6_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_6_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_6_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_6_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_6_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_6_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_6_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_6_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_6_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_6_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_6_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_6_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_6_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_6_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_6_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_6_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_7_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_7_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_7_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_7_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_7_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_7_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_7_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_7_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_0_7_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_7_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_7_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_7_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_7_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_7_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_7_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_0_7_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_0_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_0_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_0_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_0_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_0_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_0_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_0_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_0_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_0_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_0_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_0_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_0_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_0_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_0_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_0_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_0_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_1_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_1_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_1_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_1_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_1_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_1_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_1_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_1_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_1_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_1_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_1_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_1_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_1_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_1_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_1_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_1_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_2_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_2_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_2_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_2_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_2_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_2_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_2_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_2_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_2_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_2_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_2_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_2_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_2_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_2_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_2_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_2_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_3_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_3_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_3_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_3_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_3_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_3_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_3_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_3_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_3_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_3_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_3_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_3_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_3_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_3_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_3_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_3_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_4_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_4_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_4_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_4_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_4_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_4_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_4_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_4_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_4_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_4_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_4_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_4_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_4_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_4_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_4_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_4_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_5_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_5_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_5_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_5_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_5_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_5_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_5_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_5_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_5_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_5_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_5_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_5_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_5_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_5_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_5_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_5_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_6_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_6_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_6_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_6_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_6_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_6_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_6_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_6_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_6_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_6_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_6_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_6_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_6_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_6_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_6_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_6_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_7_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_7_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_7_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_7_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_7_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_7_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_7_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_7_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_1_7_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_7_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_7_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_7_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_7_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_7_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_7_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_1_7_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_0_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_0_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_0_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_0_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_0_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_0_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_0_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_0_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_0_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_0_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_0_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_0_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_0_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_0_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_0_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_0_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_1_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_1_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_1_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_1_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_1_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_1_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_1_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_1_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_1_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_1_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_1_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_1_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_1_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_1_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_1_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_1_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_2_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_2_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_2_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_2_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_2_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_2_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_2_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_2_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_2_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_2_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_2_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_2_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_2_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_2_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_2_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_2_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_3_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_3_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_3_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_3_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_3_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_3_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_3_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_3_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_3_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_3_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_3_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_3_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_3_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_3_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_3_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_3_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_4_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_4_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_4_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_4_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_4_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_4_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_4_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_4_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_4_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_4_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_4_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_4_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_4_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_4_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_4_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_4_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_5_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_5_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_5_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_5_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_5_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_5_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_5_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_5_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_5_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_5_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_5_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_5_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_5_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_5_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_5_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_5_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_6_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_6_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_6_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_6_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_6_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_6_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_6_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_6_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_6_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_6_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_6_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_6_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_6_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_6_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_6_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_6_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_7_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_7_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_7_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_7_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_7_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_7_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_7_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_7_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_2_7_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_7_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_7_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_7_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_7_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_7_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_7_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_2_7_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_0_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_0_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_0_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_0_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_0_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_0_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_0_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_0_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_0_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_0_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_0_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_0_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_0_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_0_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_0_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_0_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_1_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_1_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_1_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_1_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_1_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_1_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_1_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_1_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_1_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_1_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_1_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_1_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_1_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_1_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_1_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_1_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_2_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_2_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_2_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_2_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_2_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_2_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_2_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_2_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_2_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_2_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_2_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_2_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_2_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_2_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_2_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_2_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_3_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_3_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_3_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_3_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_3_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_3_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_3_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_3_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_3_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_3_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_3_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_3_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_3_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_3_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_3_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_3_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_4_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_4_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_4_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_4_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_4_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_4_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_4_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_4_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_4_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_4_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_4_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_4_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_4_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_4_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_4_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_4_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_5_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_5_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_5_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_5_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_5_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_5_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_5_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_5_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_5_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_5_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_5_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_5_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_5_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_5_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_5_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_5_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_6_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_6_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_6_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_6_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_6_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_6_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_6_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_6_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_6_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_6_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_6_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_6_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_6_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_6_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_6_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_6_9                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_7_0                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_7_1                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_7_10                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_7_11                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_7_12                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_7_13                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_7_14                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_7_15                  |   9|          2|   16|         32|
+    |p_ZL7centers_3_7_2                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_7_3                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_7_4                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_7_5                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_7_6                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_7_7                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_7_8                   |   9|          2|   16|         32|
+    |p_ZL7centers_3_7_9                   |   9|          2|   16|         32|
+    +-------------------------------------+----+-----------+-----+-----------+
+    |Total                                |9738|       2081|10979|      25025|
+    +-------------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +------------------------------------------------------------------------------------------+----+----+-----+-----------+
+    |                                           Name                                           | FF | LUT| Bits| Const Bits|
+    +------------------------------------------------------------------------------------------+----+----+-----+-----------+
+    |add_ln414_reg_5013                                                                        |   4|   0|    4|          0|
+    |add_reg_5020                                                                              |  14|   0|   14|          0|
+    |ap_CS_fsm                                                                                 |  10|   0|   10|          0|
+    |ap_done_reg                                                                               |   1|   0|    1|          0|
+    |ap_rst_n_inv                                                                              |   1|   0|    1|          0|
+    |ap_rst_reg_1                                                                              |   1|   0|    1|          0|
+    |ap_rst_reg_2                                                                              |   1|   0|    1|          0|
+    |ap_sync_reg_grp_process_iteration_fu_2526_ap_done                                         |   1|   0|    1|          0|
+    |ap_sync_reg_grp_process_iteration_fu_2526_ap_ready                                        |   1|   0|    1|          0|
+    |clusters_out_read_reg_4986                                                                |  64|   0|   64|          0|
+    |cntr_pos_init_read_reg_4996                                                               |  64|   0|   64|          0|
+    |data_read_reg_5001                                                                        |  64|   0|   64|          0|
+    |distortion_out_read_reg_4991                                                              |  64|   0|   64|          0|
+    |grp_lloyds_algorithm_top_Pipeline_VITIS_LOOP_282_1_VITIS_LOOP_283_2_fu_2367_ap_start_reg  |   1|   0|    1|          0|
+    |grp_lloyds_algorithm_top_Pipeline_VITIS_LOOP_307_1_VITIS_LOOP_320_3_fu_3703_ap_start_reg  |   1|   0|    1|          0|
+    |grp_lloyds_algorithm_top_Pipeline_VITIS_LOOP_414_1_fu_1334_ap_start_reg                   |   1|   0|    1|          0|
+    |grp_lloyds_algorithm_top_Pipeline_VITIS_LOOP_439_5_fu_2515_ap_start_reg                   |   1|   0|    1|          0|
+    |grp_process_iteration_fu_2526_ap_start_reg                                                |   1|   0|    1|          0|
+    |iter_fu_1294                                                                              |  10|   0|   10|          0|
+    |or_ln412_reg_4982                                                                         |   1|   0|    1|          0|
+    |p_ZL7centers_0_0_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_0_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_0_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_0_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_0_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_0_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_0_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_0_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_0_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_0_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_0_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_0_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_0_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_0_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_0_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_0_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_1_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_1_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_1_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_1_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_1_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_1_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_1_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_1_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_1_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_1_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_1_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_1_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_1_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_1_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_1_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_1_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_2_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_2_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_2_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_2_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_2_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_2_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_2_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_2_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_2_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_2_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_2_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_2_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_2_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_2_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_2_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_2_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_3_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_3_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_3_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_3_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_3_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_3_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_3_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_3_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_3_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_3_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_3_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_3_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_3_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_3_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_3_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_3_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_4_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_4_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_4_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_4_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_4_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_4_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_4_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_4_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_4_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_4_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_4_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_4_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_4_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_4_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_4_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_4_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_5_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_5_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_5_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_5_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_5_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_5_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_5_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_5_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_5_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_5_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_5_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_5_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_5_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_5_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_5_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_5_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_6_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_6_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_6_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_6_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_6_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_6_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_6_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_6_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_6_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_6_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_6_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_6_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_6_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_6_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_6_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_6_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_7_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_7_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_7_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_7_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_7_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_7_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_7_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_7_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_0_7_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_7_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_7_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_7_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_7_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_7_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_7_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_0_7_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_0_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_0_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_0_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_0_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_0_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_0_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_0_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_0_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_0_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_0_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_0_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_0_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_0_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_0_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_0_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_0_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_1_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_1_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_1_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_1_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_1_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_1_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_1_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_1_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_1_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_1_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_1_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_1_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_1_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_1_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_1_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_1_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_2_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_2_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_2_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_2_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_2_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_2_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_2_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_2_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_2_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_2_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_2_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_2_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_2_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_2_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_2_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_2_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_3_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_3_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_3_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_3_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_3_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_3_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_3_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_3_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_3_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_3_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_3_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_3_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_3_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_3_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_3_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_3_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_4_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_4_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_4_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_4_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_4_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_4_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_4_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_4_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_4_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_4_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_4_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_4_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_4_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_4_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_4_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_4_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_5_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_5_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_5_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_5_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_5_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_5_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_5_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_5_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_5_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_5_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_5_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_5_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_5_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_5_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_5_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_5_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_6_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_6_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_6_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_6_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_6_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_6_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_6_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_6_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_6_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_6_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_6_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_6_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_6_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_6_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_6_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_6_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_7_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_7_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_7_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_7_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_7_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_7_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_7_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_7_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_1_7_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_7_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_7_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_7_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_7_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_7_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_7_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_1_7_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_0_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_0_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_0_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_0_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_0_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_0_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_0_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_0_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_0_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_0_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_0_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_0_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_0_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_0_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_0_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_0_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_1_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_1_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_1_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_1_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_1_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_1_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_1_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_1_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_1_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_1_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_1_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_1_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_1_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_1_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_1_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_1_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_2_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_2_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_2_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_2_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_2_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_2_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_2_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_2_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_2_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_2_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_2_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_2_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_2_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_2_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_2_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_2_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_3_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_3_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_3_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_3_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_3_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_3_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_3_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_3_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_3_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_3_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_3_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_3_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_3_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_3_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_3_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_3_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_4_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_4_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_4_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_4_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_4_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_4_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_4_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_4_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_4_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_4_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_4_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_4_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_4_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_4_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_4_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_4_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_5_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_5_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_5_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_5_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_5_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_5_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_5_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_5_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_5_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_5_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_5_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_5_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_5_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_5_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_5_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_5_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_6_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_6_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_6_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_6_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_6_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_6_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_6_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_6_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_6_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_6_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_6_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_6_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_6_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_6_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_6_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_6_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_7_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_7_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_7_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_7_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_7_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_7_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_7_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_7_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_2_7_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_7_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_7_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_7_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_7_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_7_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_7_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_2_7_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_0_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_0_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_0_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_0_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_0_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_0_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_0_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_0_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_0_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_0_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_0_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_0_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_0_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_0_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_0_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_0_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_1_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_1_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_1_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_1_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_1_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_1_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_1_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_1_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_1_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_1_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_1_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_1_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_1_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_1_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_1_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_1_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_2_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_2_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_2_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_2_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_2_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_2_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_2_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_2_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_2_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_2_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_2_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_2_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_2_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_2_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_2_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_2_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_3_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_3_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_3_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_3_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_3_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_3_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_3_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_3_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_3_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_3_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_3_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_3_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_3_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_3_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_3_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_3_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_4_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_4_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_4_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_4_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_4_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_4_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_4_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_4_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_4_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_4_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_4_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_4_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_4_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_4_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_4_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_4_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_5_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_5_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_5_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_5_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_5_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_5_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_5_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_5_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_5_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_5_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_5_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_5_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_5_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_5_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_5_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_5_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_6_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_6_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_6_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_6_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_6_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_6_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_6_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_6_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_6_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_6_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_6_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_6_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_6_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_6_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_6_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_6_9                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_7_0                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_7_1                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_7_10                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_7_11                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_7_12                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_7_13                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_7_14                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_7_15                                                                       |  16|   0|   16|          0|
+    |p_ZL7centers_3_7_2                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_7_3                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_7_4                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_7_5                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_7_6                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_7_7                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_7_8                                                                        |  16|   0|   16|          0|
+    |p_ZL7centers_3_7_9                                                                        |  16|   0|   16|          0|
+    |tmp_s_reg_5025                                                                            |   4|   0|    8|          4|
+    |trunc_ln379_1_reg_4977                                                                    |  14|   0|   14|          0|
+    |trunc_ln379_reg_4972                                                                      |   4|   0|    4|          0|
+    +------------------------------------------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                                                     |8520|   0| 8524|          4|
+    +------------------------------------------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+---------------+----------------------+--------------+
+|       RTL Ports       | Dir | Bits|    Protocol   |     Source Object    |    C Type    |
++-----------------------+-----+-----+---------------+----------------------+--------------+
+|s_axi_control_AWVALID  |   in|    1|          s_axi|               control|        scalar|
+|s_axi_control_AWREADY  |  out|    1|          s_axi|               control|        scalar|
+|s_axi_control_AWADDR   |   in|    7|          s_axi|               control|        scalar|
+|s_axi_control_WVALID   |   in|    1|          s_axi|               control|        scalar|
+|s_axi_control_WREADY   |  out|    1|          s_axi|               control|        scalar|
+|s_axi_control_WDATA    |   in|   32|          s_axi|               control|        scalar|
+|s_axi_control_WSTRB    |   in|    4|          s_axi|               control|        scalar|
+|s_axi_control_ARVALID  |   in|    1|          s_axi|               control|        scalar|
+|s_axi_control_ARREADY  |  out|    1|          s_axi|               control|        scalar|
+|s_axi_control_ARADDR   |   in|    7|          s_axi|               control|        scalar|
+|s_axi_control_RVALID   |  out|    1|          s_axi|               control|        scalar|
+|s_axi_control_RREADY   |   in|    1|          s_axi|               control|        scalar|
+|s_axi_control_RDATA    |  out|   32|          s_axi|               control|        scalar|
+|s_axi_control_RRESP    |  out|    2|          s_axi|               control|        scalar|
+|s_axi_control_BVALID   |  out|    1|          s_axi|               control|        scalar|
+|s_axi_control_BREADY   |   in|    1|          s_axi|               control|        scalar|
+|s_axi_control_BRESP    |  out|    2|          s_axi|               control|        scalar|
+|ap_clk                 |   in|    1|  ap_ctrl_chain|  lloyds_algorithm_top|  return value|
+|ap_rst_n               |   in|    1|  ap_ctrl_chain|  lloyds_algorithm_top|  return value|
+|interrupt              |  out|    1|  ap_ctrl_chain|  lloyds_algorithm_top|  return value|
+|m_axi_gmem0_AWVALID    |  out|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_AWREADY    |   in|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_AWADDR     |  out|   64|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_AWID       |  out|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_AWLEN      |  out|    8|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_AWSIZE     |  out|    3|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_AWBURST    |  out|    2|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_AWLOCK     |  out|    2|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_AWCACHE    |  out|    4|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_AWPROT     |  out|    3|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_AWQOS      |  out|    4|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_AWREGION   |  out|    4|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_AWUSER     |  out|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_WVALID     |  out|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_WREADY     |   in|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_WDATA      |  out|  256|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_WSTRB      |  out|   32|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_WLAST      |  out|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_WID        |  out|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_WUSER      |  out|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_ARVALID    |  out|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_ARREADY    |   in|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_ARADDR     |  out|   64|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_ARID       |  out|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_ARLEN      |  out|    8|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_ARSIZE     |  out|    3|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_ARBURST    |  out|    2|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_ARLOCK     |  out|    2|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_ARCACHE    |  out|    4|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_ARPROT     |  out|    3|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_ARQOS      |  out|    4|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_ARREGION   |  out|    4|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_ARUSER     |  out|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_RVALID     |   in|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_RREADY     |  out|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_RDATA      |   in|  256|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_RLAST      |   in|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_RID        |   in|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_RUSER      |   in|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_RRESP      |   in|    2|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_BVALID     |   in|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_BREADY     |  out|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_BRESP      |   in|    2|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_BID        |   in|    1|          m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_BUSER      |   in|    1|          m_axi|                 gmem0|       pointer|
++-----------------------+-----+-----+---------------+----------------------+--------------+
+

@@ -1,0 +1,4 @@
+# Preserve frozen source bytes and the original Vitis report formatting.
+src/** -text -whitespace
+runs/** -text -whitespace
+*.csv -text whitespace=cr-at-eol

@@ -4,6 +4,12 @@ We studied how point, centroid and dimension parallelism change Lloyd K-means la
 
 **Start with the [final report](project/experiments/board_validation/FPGA_Kmeans_board_report.pdf), [six-slide class presentation](project/experiments/board_validation/FPGA_Kmeans_class_presentation.pdf), or [14 measured designs in one CSV](project/experiments/board_validation/fixed_work_all.csv).** The final evidence is under `project/`. Older top-level folders preserve the November 28 handoff and its original predictions.
 
+## Larger-device synthesis follow-up
+
+We retargeted the frozen streaming kernel to an Alveo U280 to see where additional parallelism stops helping. At 300 MHz with eight centroid lanes and 16 dimension lanes, going from one to 16 point lanes cut the compute stage from **8,313 to 1,145 cycles per pass**, while loading stayed at **8,833 cycles**. Estimated latency stayed near **30.45 ms** as DSP use rose from **128 to 2,048**. Sustaining that latency requires at least **8.61 GB/s** of point-read payload. These are HLS estimates. The U280 study does not include routed timing, board measurements or a measured external bandwidth.
+
+See the [follow-up findings and reproduction steps](project/experiments/high_resource_20261202/README.md), [all synthesis attempts](project/experiments/high_resource_20261202/results.csv), [resource and bandwidth contour inputs](project/experiments/high_resource_20261202/contour_points.csv), and [hardware by latency target](project/experiments/high_resource_20261202/latency_targets.csv).
+
 ## Questions the experiments answer
 
 | Question | Board result | Evidence |
